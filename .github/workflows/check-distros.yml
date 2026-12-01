@@ -1,0 +1,48 @@
+name: Check distros
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # daily, 09:17 UTC
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Space-separated distro ids (blank = all)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-distros
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Check distro sites
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # raises the GitHub API rate limit
+        run: python backend/fetch_distros.py ${{ github.event.inputs.ids }}
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/distros.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "data: distro check $(date -u +%F)"
+            git push
+          fi

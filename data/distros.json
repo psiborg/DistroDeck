@@ -1,0 +1,5193 @@
+{
+ "generated_at": "2026-12-01T01:44:55Z",
+ "generator": "DistroDeck backend 1.1.0",
+ "groups": [
+  "Arch-based",
+  "Debian-based",
+  "Fedora-based",
+  "BSD-based",
+  "Other",
+  "Raspberry Pi",
+  "Tools"
+ ],
+ "summary": {
+  "ok": 69,
+  "partial": 5,
+  "manual": 3,
+  "error": 0,
+  "failing": 0,
+  "degraded": 0
+ },
+ "distros": [
+  {
+   "id": "arch",
+   "name": "Arch",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "Lightweight, rolling-release, do-it-yourself distribution.",
+   "homepage": "https://archlinux.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "2026.11.01",
+   "released": "2026-11-01",
+   "downloads": [
+    {
+     "label": "Live ISO",
+     "url": "https://geo.mirror.pkgbuild.com/iso/2026.11.01/archlinux-2026.11.01-x86_64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "01bcdcf01af2f7d58f2794899c834770d25c9bfc945bd092b32bb66672a4a216",
+      "source": "https://geo.mirror.pkgbuild.com/iso/2026.11.01/sha256sums.txt"
+     },
+     "mirrors": [],
+     "file": "archlinux-2026.11.01-x86_64.iso"
+    },
+    {
+     "label": "Bootstrap tarball",
+     "url": "https://geo.mirror.pkgbuild.com/iso/2026.11.01/archlinux-bootstrap-2026.11.01-x86_64.tar.zst",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "archive",
+     "checksum": {
+      "algo": "sha256",
+      "value": "655bc99849b80859173fa39338a6c910185e952173f6a1a61526cfa34ab8339c",
+      "source": "https://geo.mirror.pkgbuild.com/iso/2026.11.01/sha256sums.txt"
+     },
+     "mirrors": [],
+     "file": "archlinux-bootstrap-2026.11.01-x86_64.tar.zst"
+    }
+   ],
+   "note": null,
+   "source": "archlinux.org/releng/releases/json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1130,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "blendos",
+   "name": "blendOS",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "Immutable Arch-based OS that blends packages from other distros.",
+   "homepage": "https://blendos.co/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "20240310",
+   "released": null,
+   "downloads": [
+    {
+     "label": "blendOS.iso",
+     "url": "https://git.blendos.co/api/v4/projects/32/jobs/artifacts/main/raw/blendOS.iso?job=build-job",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [
+      {
+       "url": "https://nl.blendos.niranjan.co/blendOS.iso",
+       "host": "nl.blendos.niranjan.co"
+      },
+      {
+       "url": "https://at.blendos.niranjan.co/blendOS.iso",
+       "host": "at.blendos.niranjan.co"
+      },
+      {
+       "url": "https://mirror.funami.tech/blendos/blendOS.iso",
+       "host": "mirror.funami.tech"
+      },
+      {
+       "url": "https://blend.asterisk.lol/dvd/v4/blendOS.iso",
+       "host": "blend.asterisk.lol"
+      }
+     ],
+     "file": "blendOS.iso"
+    },
+    {
+     "label": "blendos-20240310-x8664.iso",
+     "url": "https://mirror.ico277.xyz/blendos/testing/blendos-20240310-x8664.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [
+      {
+       "url": "https://blendos.mirrors.theom.nz/isos/testing/blendos-20240310-x8664.iso",
+       "host": "blendos.mirrors.theom.nz"
+      }
+     ],
+     "file": "blendos-20240310-x8664.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://blendos.co/download/",
+   "error": null,
+   "diagnostics": [
+    "checksums: no listing for https://git.blendos.co/api/v4/projects/32/jobs/artifacts/main/raw/ (HTTP 404 Not Found for https://git.blendos.co/api/v4/projects/32/jobs/artifacts/main/raw/)",
+    "checksums: no listing for https://nl.blendos.niranjan.co/ (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1028)> (https://nl.blendos.niranjan.co/))",
+    "checksums: no listing for https://at.blendos.niranjan.co/ (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1028)> (https://at.blendos.niranjan.co/))",
+    "checksums: none published for blendOS.iso",
+    "checksums: no listing for https://mirror.ico277.xyz/blendos/testing/ (URLError: <urlopen error [Errno 11001] getaddrinfo failed> (https://mirror.ico277.xyz/blendos/testing/))",
+    "checksums: none published for blendOS.iso"
+   ],
+   "duration_ms": 62827,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "cachyos",
+   "name": "CachyOS",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "Performance-tuned Arch with optimized kernels and packages.",
+   "homepage": "https://cachyos.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "261122",
+   "released": "2026-11-22",
+   "downloads": [
+    {
+     "label": "Desktop · 261122",
+     "url": "https://sourceforge.net/projects/cachyos-arch/files/gui-installer/desktop/261122/cachyos-desktop-linux-261122.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "cachyos-desktop-linux-261122.iso"
+    },
+    {
+     "label": "Handheld · 260628",
+     "url": "https://sourceforge.net/projects/cachyos-arch/files/gui-installer/handheld/260628/cachyos-handheld-linux-260628.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "cachyos-handheld-linux-260628.iso"
+    }
+   ],
+   "note": null,
+   "source": "sourceforge.net/projects/cachyos-arch",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 272,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "endeavouros",
+   "name": "EndeavourOS",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "Close-to-vanilla Arch with a friendly installer.",
+   "homepage": "https://endeavouros.com/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "Titan Nova",
+   "released": "2026-08-15",
+   "downloads": [
+    {
+     "label": "Live ISO (KDE Plasma default; installer offers others)",
+     "url": "https://mirrors.gigenet.com/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha512",
+      "value": "3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa",
+      "source": "https://mirrors.gigenet.com/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso.sha512sum"
+     },
+     "mirrors": [],
+     "file": "EndeavourOS_Titan-Nova-2026.08.15.iso"
+    }
+   ],
+   "note": null,
+   "source": "mirrors.gigenet.com/endeavouros",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 208,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "garuda",
+   "name": "Garuda Linux",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "Gaming-focused Arch with Btrfs snapshots and many editions.",
+   "homepage": "https://garudalinux.org/editions",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "260819",
+   "released": "2026-08-19",
+   "downloads": [
+    {
+     "label": "Hyprland",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/hyprland/260819/garuda-hyprland-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-hyprland-linux-garuda-260819.iso"
+    },
+    {
+     "label": "GNOME",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/gnome/260819/garuda-gnome-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-gnome-linux-garuda-260819.iso"
+    },
+    {
+     "label": "COSMIC",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/community/cosmic/260819/garuda-cosmic-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-cosmic-linux-garuda-260819.iso"
+    },
+    {
+     "label": "Xfce",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/xfce/260819/garuda-xfce-linux-lts-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-xfce-linux-lts-260819.iso"
+    },
+    {
+     "label": "Sway",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/sway/260819/garuda-sway-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-sway-linux-garuda-260819.iso"
+    },
+    {
+     "label": "Mokka",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/mokka/260819/garuda-mokka-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-mokka-linux-garuda-260819.iso"
+    },
+    {
+     "label": "KDE Lite",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/kde-lite/260819/garuda-kde-lite-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-kde-lite-linux-garuda-260819.iso"
+    },
+    {
+     "label": "i3",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/i3/260819/garuda-i3-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-i3-linux-garuda-260819.iso"
+    },
+    {
+     "label": "Dr460nized (KDE)",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/dr460nized/260819/garuda-dr460nized-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-dr460nized-linux-garuda-260819.iso"
+    },
+    {
+     "label": "Dr460nized Gaming (KDE)",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/dr460nized-gaming/260819/garuda-dr460nized-gaming-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-dr460nized-gaming-linux-garuda-260819.iso"
+    },
+    {
+     "label": "Cinnamon",
+     "url": "https://sourceforge.net/projects/garuda-linux/files/garuda/cinnamon/260819/garuda-cinnamon-linux-garuda-260819.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "garuda-cinnamon-linux-garuda-260819.iso"
+    }
+   ],
+   "note": null,
+   "source": "sourceforge.net/projects/garuda-linux",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 217,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "mainstream",
+   "name": "Mainstream",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "Arch-based desktop distribution.",
+   "homepage": "https://mainstreamos.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "4.1.0",
+   "released": "2026-11-14",
+   "downloads": [
+    {
+     "label": "mainstream-4.1.0.iso",
+     "url": "https://sourceforge.net/projects/mainstreamos/files/4.1.0/mainstream-4.1.0.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "mainstream-4.1.0.iso"
+    }
+   ],
+   "note": "SourceForge RSS feed unavailable; showing the project's default download only.",
+   "source": "sourceforge.net/projects/mainstreamos",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 579,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "manjaro",
+   "name": "Manjaro",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "User-friendly Arch-based distro with tested, staged updates.",
+   "homepage": "https://manjaro.org/products/download/x86",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "26.1.0",
+   "released": null,
+   "downloads": [
+    {
+     "label": "manjaro-kde-26.1.0-260812-linux71.iso",
+     "url": "https://download.manjaro.org/kde/26.1.0/manjaro-kde-26.1.0-260812-linux71.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "manjaro-kde-26.1.0-260812-linux71.iso"
+    },
+    {
+     "label": "manjaro-xfce-26.1.0-260812-linux71.iso",
+     "url": "https://download.manjaro.org/xfce/26.1.0/manjaro-xfce-26.1.0-260812-linux71.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "manjaro-xfce-26.1.0-260812-linux71.iso"
+    },
+    {
+     "label": "manjaro-gnome-26.1.0-260812-linux71.iso",
+     "url": "https://download.manjaro.org/gnome/26.1.0/manjaro-gnome-26.1.0-260812-linux71.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "manjaro-gnome-26.1.0-260812-linux71.iso"
+    },
+    {
+     "label": "manjaro-cinnamon-25.0.3-250609-linux612.iso",
+     "url": "https://download.manjaro.org/cinnamon/25.0.3/manjaro-cinnamon-25.0.3-250609-linux612.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "manjaro-cinnamon-25.0.3-250609-linux612.iso"
+    },
+    {
+     "label": "manjaro-i3-25.0.3-250609-linux612.iso",
+     "url": "https://download.manjaro.org/i3/25.0.3/manjaro-i3-25.0.3-250609-linux612.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "manjaro-i3-25.0.3-250609-linux612.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://manjaro.org/products/download/x86",
+   "error": null,
+   "diagnostics": [
+    "#1 FetchError: HTTPError: HTTP Error 502: Bad Gateway (https://gitlab.manjaro.org/web/iso-info/-/raw/master/file-info.json)",
+    "checksums: no listing for https://download.manjaro.org/kde/26.1.0/ (HTTP 404 Not Found for https://download.manjaro.org/kde/26.1.0/)",
+    "checksums: no listing for https://download.manjaro.org/xfce/26.1.0/ (HTTP 404 Not Found for https://download.manjaro.org/xfce/26.1.0/)",
+    "checksums: no listing for https://download.manjaro.org/gnome/26.1.0/ (HTTP 404 Not Found for https://download.manjaro.org/gnome/26.1.0/)",
+    "checksums: no listing for https://download.manjaro.org/cinnamon/25.0.3/ (HTTP 404 Not Found for https://download.manjaro.org/cinnamon/25.0.3/)",
+    "checksums: no listing for https://download.manjaro.org/i3/25.0.3/ (HTTP 404 Not Found for https://download.manjaro.org/i3/25.0.3/)"
+   ],
+   "duration_ms": 12147,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "omarchy",
+   "name": "Omarchy",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "Opinionated Arch + Hyprland setup by DHH.",
+   "homepage": "https://omarchy.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "4.5.0",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Omarchy 4.5.0 (x86)",
+     "url": "https://iso.omarchy.org/omarchy-4.5.0-x86.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "omarchy-4.5.0-x86.iso"
+    },
+    {
+     "label": "Omarchy 4.5.0 (ARM)",
+     "url": "https://iso.omarchy.org/omarchy-4.5.0-aarch64.iso",
+     "arch": "arm64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "omarchy-4.5.0-aarch64.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://omarchy.org/",
+   "error": null,
+   "diagnostics": [
+    "checksums: no listing for https://iso.omarchy.org/ (HTTP 404 Not Found for https://iso.omarchy.org/)"
+   ],
+   "duration_ms": 236,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "omakub",
+   "name": "Omakub",
+   "group": "Arch-based",
+   "parent": null,
+   "description": "Opinionated developer setup script for Ubuntu by DHH.",
+   "homepage": "https://omakub.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "partial",
+   "version": "1.5.0",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Install script (omakub.org)",
+     "url": "https://omakub.org/",
+     "arch": null,
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": null
+    }
+   ],
+   "note": "Not a distro image: a setup script run on a fresh Ubuntu install.",
+   "source": "github.com/basecamp/omakub",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 370,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "partial",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "debian",
+   "name": "Debian",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "The universal operating system; stable, community-run.",
+   "homepage": "https://www.debian.org/CD/http-ftp/#stable",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "13.8.0",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Net installer",
+     "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e",
+      "source": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-13.8.0-amd64-netinst.iso"
+    },
+    {
+     "label": "Live · Cinnamon",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-cinnamon.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "eea22158e45dd7e0fba13bca5ebbcedd0014086464c1e3ae602ec73ae2932be7",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-cinnamon.iso"
+    },
+    {
+     "label": "Live · Debian Junior",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-debian-junior.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "adefd946e8300bc99453a4d6e627f7fa0ecec9f4a143587f60a0d2c494dd79ec",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-debian-junior.iso"
+    },
+    {
+     "label": "Live · GNOME",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-gnome.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "2135003cc5d324312720ab26161c1546b5e0a1a382d5e1a18bf0092bdeb7ff9c",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-gnome.iso"
+    },
+    {
+     "label": "Live · KDE Plasma",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-kde.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "6ef2eef1c21766fb9be53c668e4420719e4f0c07c836d9eaad8dcc74ad4dfc91",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-kde.iso"
+    },
+    {
+     "label": "Live · LXDE",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-lxde.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "5a46469506fcda6e992585fccf40383f25719f6a9d89264338d5e48f80bdf1b5",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-lxde.iso"
+    },
+    {
+     "label": "Live · LXQt",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-lxqt.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "eb904ae3b9a823e2d21a89a92989096bcb0e7803bb0218690d823a695595fe44",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-lxqt.iso"
+    },
+    {
+     "label": "Live · MATE",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-mate.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "f2e3d41920f0e4020c120b85cfb15c452e2481dfa397aa1487daa42e2e208c76",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-mate.iso"
+    },
+    {
+     "label": "Live · Standard (no desktop)",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-standard.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "fc9822eea307a45ad3ff0ab4649c977658710c681cadbf2ae5efef4347c67394",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-standard.iso"
+    },
+    {
+     "label": "Live · Xfce",
+     "url": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.8.0-amd64-xfce.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "99e40aa5a1602454f28042a1199852e90c283182f29ba3736cb4f3f0fe174dae",
+      "source": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "debian-live-13.8.0-amd64-xfce.iso"
+    }
+   ],
+   "note": null,
+   "source": "cdimage.debian.org",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1779,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "commodore-os",
+   "name": "Commodore OS",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Commodore-themed retro desktop based on Linux Mint.",
+   "homepage": "https://www.commodoreos.net/CommodoreOS.aspx",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "3",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Commodore OS 3.1 ISO (9.2Gb)",
+     "url": "https://archive.org/download/commodore-os-3-1-20260428-0617/CommodoreOS3_1-20260428_0617.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "CommodoreOS3_1-20260428_0617.iso"
+    },
+    {
+     "label": "Commodore OS 2 ISO File",
+     "url": "https://ia601301.us.archive.org/3/items/commodore-os-20231213/CommodoreOS-20231213.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "CommodoreOS-20231213.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://www.commodoreos.net/CommodoreOS.aspx",
+   "error": null,
+   "diagnostics": [
+    "checksums: none published for CommodoreOS3_1-20260428_0617.iso",
+    "checksums: no listing for https://ia601301.us.archive.org/3/items/commodore-os-20231213/ (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)> (https://ia601301.us.archive.org/3/items/commodore-os-20231213/))"
+   ],
+   "duration_ms": 46550,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "elementary",
+   "name": "elementary OS",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Ubuntu-based, macOS-like Pantheon desktop.",
+   "homepage": "https://elementary.io/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "8",
+   "released": null,
+   "downloads": [
+    {
+     "label": "elementaryos-8.1-stable-amd64.20260219.iso",
+     "url": "https://dl.elementaryos.org/MTc5NjA4OTQwMQ==/elementaryos-8.1-stable-amd64.20260219.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "elementaryos-8.1-stable-amd64.20260219.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://elementary.io/",
+   "error": null,
+   "diagnostics": [
+    "checksums: no listing for https://dl.elementaryos.org/MTc5NjA4OTQwMQ==/ (HTTP 400 Bad Request for https://dl.elementaryos.org/MTc5NjA4OTQwMQ==/)"
+   ],
+   "duration_ms": 211,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "kali",
+   "name": "Kali Linux",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Penetration testing and security auditing; Purple adds defensive tools.",
+   "homepage": "https://www.kali.org/get-kali/#kali-installer-images",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "2026.3",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Installer",
+     "url": "https://cdimage.kali.org/current/kali-linux-2026.3-installer-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "db9cbed33edb45727d16911813c2434fcd1419585007884153be22a03b30ec2f",
+      "source": "https://cdimage.kali.org/current/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "kali-linux-2026.3-installer-amd64.iso"
+    },
+    {
+     "label": "Net installer",
+     "url": "https://cdimage.kali.org/current/kali-linux-2026.3-installer-netinst-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "0dd3e70f2e0b092286b29355450bc79a034a13fb1d5b4bf83c297149115258cd",
+      "source": "https://cdimage.kali.org/current/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "kali-linux-2026.3-installer-netinst-amd64.iso"
+    },
+    {
+     "label": "Purple · Installer",
+     "url": "https://cdimage.kali.org/current/kali-linux-2026.3-installer-purple-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "9b2b39174d9ed447c36ee1d7dd09b6efc2453e99dec8d239b4f69b263b0d5ecb",
+      "source": "https://cdimage.kali.org/current/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "kali-linux-2026.3-installer-purple-amd64.iso"
+    }
+   ],
+   "note": "Desktop (Xfce, GNOME, KDE…) is chosen inside the installer. Purple is the defensive-security (SOC) edition.",
+   "source": "cdimage.kali.org/current",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 195,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "kicksecure",
+   "name": "Kicksecure",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Security-hardened Debian from the Whonix developers.",
+   "homepage": "https://www.kicksecure.com/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "manual",
+   "version": null,
+   "released": null,
+   "downloads": [
+    {
+     "label": "Download page",
+     "url": "https://www.kicksecure.com/",
+     "arch": null,
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": null
+    }
+   ],
+   "note": "Download page link only.",
+   "source": "https://www.kicksecure.com/wiki/Download",
+   "error": null,
+   "diagnostics": [
+    "#1 FetchError: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)> (https://www.kicksecure.com/wiki/Download)",
+    "#2 https://www.kicksecure.com/wiki/Download: no version or image links found"
+   ],
+   "duration_ms": 9749,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "manual",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "linux-mint",
+   "name": "Linux Mint",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Ubuntu-based classic desktop; LMDE is the Debian edition.",
+   "homepage": "https://linuxmint.com/download.php",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "22.3",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Cinnamon",
+     "url": "https://mirrors.kernel.org/linuxmint/stable/22.3/linuxmint-22.3-cinnamon-64bit.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "a081ab202cfda17f6924128dbd2de8b63518ac0531bcfe3f1a1b88097c459bd4",
+      "source": "https://mirrors.kernel.org/linuxmint/stable/22.3/sha256sum.txt"
+     },
+     "mirrors": [],
+     "file": "linuxmint-22.3-cinnamon-64bit.iso"
+    },
+    {
+     "label": "MATE",
+     "url": "https://mirrors.kernel.org/linuxmint/stable/22.3/linuxmint-22.3-mate-64bit.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "7609294da613b75eea89bb918292125e9f06418a368136fb190466e15bf8c373",
+      "source": "https://mirrors.kernel.org/linuxmint/stable/22.3/sha256sum.txt"
+     },
+     "mirrors": [],
+     "file": "linuxmint-22.3-mate-64bit.iso"
+    },
+    {
+     "label": "Xfce",
+     "url": "https://mirrors.kernel.org/linuxmint/stable/22.3/linuxmint-22.3-xfce-64bit.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "45a835b5dddaf40e84d776549e0b19b3fbd49673b6cc6434ebddbfcd217df776",
+      "source": "https://mirrors.kernel.org/linuxmint/stable/22.3/sha256sum.txt"
+     },
+     "mirrors": [],
+     "file": "linuxmint-22.3-xfce-64bit.iso"
+    },
+    {
+     "label": "LMDE 7 · Cinnamon",
+     "url": "https://mirrors.kernel.org/linuxmint/debian/lmde-7-cinnamon-64bit.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "520b9de3e06871d69292f0e82a5979b62088ad83fdf4dce1d19100118a7033e4",
+      "source": "https://mirrors.kernel.org/linuxmint/debian/sha256sum.txt"
+     },
+     "mirrors": [],
+     "file": "lmde-7-cinnamon-64bit.iso"
+    }
+   ],
+   "note": null,
+   "source": "mirrors.kernel.org/linuxmint",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 4538,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "mx-linux",
+   "name": "MX Linux",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Midweight Debian-based distro with handy MX tools.",
+   "homepage": "https://mxlinux.org/download-links/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "25.3",
+   "released": "2026-09-20",
+   "downloads": [
+    {
+     "label": "Xfce",
+     "url": "https://sourceforge.net/projects/mx-linux/files/Final/Xfce/MX-25.3_Xfce_x64.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "MX-25.3_Xfce_x64.iso"
+    },
+    {
+     "label": "Xfce_ahs",
+     "url": "https://sourceforge.net/projects/mx-linux/files/Final/Xfce/MX-25.3_Xfce_ahs_x64.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "MX-25.3_Xfce_ahs_x64.iso"
+    },
+    {
+     "label": "Fluxbox",
+     "url": "https://sourceforge.net/projects/mx-linux/files/Final/Fluxbox/MX-25.3_fluxbox_x64.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "MX-25.3_fluxbox_x64.iso"
+    },
+    {
+     "label": "KDE Plasma",
+     "url": "https://sourceforge.net/projects/mx-linux/files/Final/KDE/MX-25.3_KDE_x64.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "MX-25.3_KDE_x64.iso"
+    }
+   ],
+   "note": null,
+   "source": "sourceforge.net/projects/mx-linux",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 146,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "parrot",
+   "name": "Parrot Security",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Debian-based OS for security, privacy and development.",
+   "homepage": "https://parrotsec.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:21Z",
+   "status": "ok",
+   "version": "7.4",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Home",
+     "url": "https://deb.parrot.sh/parrot/iso/7.4/Parrot-home-7.4_amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "91fc24139e6adca1ea3f8e082f5f1df96a34d8d93eab65c196a7a69300b03ea4",
+      "source": "https://deb.parrot.sh/parrot/iso/7.4/signed-hashes.txt"
+     },
+     "mirrors": [],
+     "file": "Parrot-home-7.4_amd64.iso"
+    },
+    {
+     "label": "Security",
+     "url": "https://deb.parrot.sh/parrot/iso/7.4/Parrot-security-7.4_amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "ca241282068701f481d96487dcd1af788bd897cd586ceb38ee16f61e387aa291",
+      "source": "https://deb.parrot.sh/parrot/iso/7.4/signed-hashes.txt"
+     },
+     "mirrors": [],
+     "file": "Parrot-security-7.4_amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "deb.parrot.sh/parrot/iso",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 240,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "pop-os",
+   "name": "Pop!_OS",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "System76's Ubuntu-based OS with the COSMIC desktop.",
+   "homepage": "https://pop.system76.com/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:22Z",
+   "status": "ok",
+   "version": "26.04",
+   "released": null,
+   "downloads": [
+    {
+     "label": "COSMIC · Generic (Intel/AMD graphics)",
+     "url": "https://iso.pop-os.org/26.04/amd64/generic/8/pop-os_26.04_amd64_generic_8.iso",
+     "arch": "x86_64",
+     "size": 3083993088,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3588f8339cd8f7ffa7e96dc00ddea8084f0145508a040d7f96f5f5acdf59dd97",
+      "source": "api.pop-os.org"
+     },
+     "mirrors": [],
+     "file": "pop-os_26.04_amd64_generic_8.iso"
+    },
+    {
+     "label": "COSMIC · NVIDIA graphics",
+     "url": "https://iso.pop-os.org/26.04/amd64/nvidia/8/pop-os_26.04_amd64_nvidia_8.iso",
+     "arch": "x86_64",
+     "size": 3767500800,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "ebbaf2d323c8fe49298d326840630ae58f4b52fe2b4d89fc6a94620b6c9f2171",
+      "source": "api.pop-os.org"
+     },
+     "mirrors": [],
+     "file": "pop-os_26.04_amd64_nvidia_8.iso"
+    }
+   ],
+   "note": null,
+   "source": "api.pop-os.org/builds",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 751,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "pureos",
+   "name": "PureOS",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Purism's FSF-endorsed, privacy-focused Debian derivative.",
+   "homepage": "https://pureos.net/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:22Z",
+   "status": "ok",
+   "version": "20260515",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Download Crimson",
+     "url": "https://storage.puri.sm/pureos/images/crimson/2026.05/gnome/pureos-11-gnome-live-20260515_amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "pureos-11-gnome-live-20260515_amd64.iso"
+    },
+    {
+     "label": "KDE Plasma",
+     "url": "https://storage.puri.sm/pureos/images/crimson/2026.05/plasma/pureos-11-plasma-live-20260515_amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "pureos-11-plasma-live-20260515_amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://pureos.net/download/",
+   "error": null,
+   "diagnostics": [
+    "checksums: none published for pureos-11-gnome-live-20260515_amd64.iso",
+    "checksums: none published for pureos-11-plasma-live-20260515_amd64.iso"
+   ],
+   "duration_ms": 724,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "osgeolive",
+   "name": "OSGeoLive",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Live system bundling open-source geospatial software.",
+   "homepage": "https://live.osgeo.org/en/download.html",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:22Z",
+   "status": "ok",
+   "version": "17.0",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Live ISO (Lubuntu/LXQt)",
+     "url": "https://download.osgeo.org/livedvd/releases/17.0/osgeolive-17.0-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "osgeolive-17.0-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "download.osgeo.org/livedvd",
+   "error": null,
+   "diagnostics": [
+    "checksums: none published for osgeolive-17.0-amd64.iso"
+   ],
+   "duration_ms": 449,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "q4os",
+   "name": "Q4OS",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Lightweight Debian-based OS with Plasma or Trinity.",
+   "homepage": "https://q4os.org/downloads1.html",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:22Z",
+   "status": "ok",
+   "version": "6.11",
+   "released": "2026-11-23",
+   "downloads": [
+    {
+     "label": "KDE Plasma",
+     "url": "https://sourceforge.net/projects/q4os/files/stable/q4os-6.11-x64.r1.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "q4os-6.11-x64.r1.iso"
+    },
+    {
+     "label": "Trinity",
+     "url": "https://sourceforge.net/projects/q4os/files/stable/q4os-6.11-x64-tde.r1.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "q4os-6.11-x64-tde.r1.iso"
+    },
+    {
+     "label": "KDE Plasma",
+     "url": "https://sourceforge.net/projects/q4os/files/stable/q4os-6.11-x64-instcd.r1.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "q4os-6.11-x64-instcd.r1.iso"
+    }
+   ],
+   "note": null,
+   "source": "sourceforge.net/projects/q4os",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 136,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "tails",
+   "name": "Tails",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Amnesic live OS that routes everything through Tor.",
+   "homepage": "https://tails.net/install/download/index.en.html",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:23Z",
+   "status": "ok",
+   "version": "7.18",
+   "released": null,
+   "downloads": [
+    {
+     "label": "USB image",
+     "url": "https://download.tails.net/tails/stable/tails-amd64-7.18/tails-amd64-7.18.img",
+     "arch": "x86_64",
+     "size": 1904214016,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "643155832bee9748f4179ebecb5db4407ab4f9ce6b29c6ab5af1305009d4ddf5",
+      "source": "tails.net latest.json"
+     },
+     "mirrors": [],
+     "file": "tails-amd64-7.18.img"
+    },
+    {
+     "label": "ISO (DVD/VM)",
+     "url": "https://download.tails.net/tails/stable/tails-amd64-7.18/tails-amd64-7.18.iso",
+     "arch": "x86_64",
+     "size": 1894356992,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "b356e8c630a01e14b58b018cda46c01f5c8e55cb8786830090826be94ee6ae96",
+      "source": "tails.net latest.json"
+     },
+     "mirrors": [],
+     "file": "tails-amd64-7.18.iso"
+    }
+   ],
+   "note": null,
+   "source": "tails.net latest.json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 318,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "truenas",
+   "name": "TrueNAS",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "ZFS-based network storage OS (Community Edition).",
+   "homepage": "https://www.truenas.com/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:23Z",
+   "status": "ok",
+   "version": "25.10.8",
+   "released": null,
+   "downloads": [
+    {
+     "label": "25.10.8",
+     "url": "https://download.sys.truenas.net/TrueNAS-SCALE-Goldeye/25.10.8/TrueNAS-SCALE-25.10.8.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "af5c8cea73d6258429aa0cad4b1a30732bd85db36b1ce9ce14a55be8f419d7bc",
+      "source": "https://download.sys.truenas.net/TrueNAS-SCALE-Goldeye/25.10.8/TrueNAS-SCALE-25.10.8.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "TrueNAS-SCALE-25.10.8.iso"
+    },
+    {
+     "label": "27.0.0-RC.1",
+     "url": "https://iso.sys.truenas.net/TrueNAS-27-RC/27.0.0-RC.1/TrueNAS-27.0.0-RC.1.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "515a0252e72f1a6c86d603fa4d1661333029fe9a4804d0a7a28d24fe4f63498e",
+      "source": "https://iso.sys.truenas.net/TrueNAS-27-RC/27.0.0-RC.1/TrueNAS-27.0.0-RC.1.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "TrueNAS-27.0.0-RC.1.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://www.truenas.com/download-truenas-community-edition/",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1123,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "proxmox-ve",
+   "name": "Proxmox VE",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Debian-based virtualization platform for KVM VMs and LXC containers.",
+   "homepage": "https://www.proxmox.com/en/downloads",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:23Z",
+   "status": "ok",
+   "version": "9.3-1",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Installer ISO",
+     "url": "https://enterprise.proxmox.com/iso/proxmox-ve_9.3-1.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "cc4fc97b9ac3a5712ad5b665195753571923a18e11f5c2ebb113fdc29a50bd36",
+      "source": "https://enterprise.proxmox.com/iso/proxmox-ve_9.3-1.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "proxmox-ve_9.3-1.iso"
+    }
+   ],
+   "note": null,
+   "source": "enterprise.proxmox.com/iso",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 196,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntu",
+   "name": "Ubuntu",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Canonical's popular desktop and server distribution.",
+   "homepage": "https://ubuntu.com/download/desktop",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:23Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop",
+     "url": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f",
+      "source": "https://releases.ubuntu.com/26.04/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-26.04.1-desktop-amd64.iso"
+    },
+    {
+     "label": "26.04.1 LTS · Server",
+     "url": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-live-server-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927",
+      "source": "https://releases.ubuntu.com/26.04/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-26.04.1-live-server-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop",
+     "url": "https://releases.ubuntu.com/26.10/ubuntu-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "19efc38dde60055b192526bfbba075ac1da23992f1b006ddd41cbd30db0d9b0c",
+      "source": "https://releases.ubuntu.com/26.10/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-26.10-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Server",
+     "url": "https://releases.ubuntu.com/26.10/ubuntu-26.10-live-server-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "c8e9d797f718404bdb1e282f8466fe6f5f2e9f03c814bdf11b31326d45200929",
+      "source": "https://releases.ubuntu.com/26.10/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-26.10-live-server-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1455,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntu-studio",
+   "name": "Ubuntu Studio",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Ubuntu flavour for audio, video and graphics work.",
+   "homepage": "https://ubuntustudio.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:23Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop (KDE Plasma)",
+     "url": "https://cdimage.ubuntu.com/ubuntustudio/releases/26.04/release/ubuntustudio-26.04.1-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "2b25d06203c8a2f60da23e20e3afd1fa400f8ff8104fd074c1b7e49fc3768084",
+      "source": "https://cdimage.ubuntu.com/ubuntustudio/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntustudio-26.04.1-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop (KDE Plasma)",
+     "url": "https://cdimage.ubuntu.com/ubuntustudio/releases/26.10/release/ubuntustudio-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "00d1fb881501101b9f7e9fe5b22c5473f6c96fa4bb2b69f9c00e9ee69f537fe7",
+      "source": "https://cdimage.ubuntu.com/ubuntustudio/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntustudio-26.10-desktop-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/ubuntustudio",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1259,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "kubuntu",
+   "name": "Kubuntu",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Official Ubuntu flavour with the KDE Plasma desktop.",
+   "homepage": "https://kubuntu.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:24Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop (KDE Plasma)",
+     "url": "https://cdimage.ubuntu.com/kubuntu/releases/26.04/release/kubuntu-26.04.1-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "831e4d4bb85098339ba43d3502cd6619b27e76daf37246a084cd68a6413090b8",
+      "source": "https://cdimage.ubuntu.com/kubuntu/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "kubuntu-26.04.1-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop (KDE Plasma)",
+     "url": "https://cdimage.ubuntu.com/kubuntu/releases/26.10/release/kubuntu-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "8160b1d6266dfe1998d183b19713680263c09669f101e0e41cbcf11f50b6f785",
+      "source": "https://cdimage.ubuntu.com/kubuntu/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "kubuntu-26.10-desktop-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/kubuntu",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1124,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "xubuntu",
+   "name": "Xubuntu",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Official Ubuntu flavour with the lightweight Xfce desktop.",
+   "homepage": "https://xubuntu.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:24Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop (Xfce)",
+     "url": "https://cdimage.ubuntu.com/xubuntu/releases/26.04/release/xubuntu-26.04.1-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "0cd5160f72ae6b7a26be7a29248b60cbd579b9e6aa8fbd274e95264da0ade43d",
+      "source": "https://cdimage.ubuntu.com/xubuntu/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "xubuntu-26.04.1-desktop-amd64.iso"
+    },
+    {
+     "label": "26.04.1 LTS · Minimal (Xfce)",
+     "url": "https://cdimage.ubuntu.com/xubuntu/releases/26.04/release/xubuntu-26.04.1-minimal-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "f057788b4597321fd13b8daa54fd4492de1b39a1c35372e7fa8d73f77dc109ff",
+      "source": "https://cdimage.ubuntu.com/xubuntu/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "xubuntu-26.04.1-minimal-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop (Xfce)",
+     "url": "https://cdimage.ubuntu.com/xubuntu/releases/26.10/release/xubuntu-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "8f5662cf26f320a8a2cda807f16b4ba66449cf9846946a47fc2e9aa6d1a56690",
+      "source": "https://cdimage.ubuntu.com/xubuntu/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "xubuntu-26.10-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Minimal (Xfce)",
+     "url": "https://cdimage.ubuntu.com/xubuntu/releases/26.10/release/xubuntu-26.10-minimal-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "1d2225b3c24ced09c36fcff93221c2e284af0ba5f2b131212af06e57f7cc06ba",
+      "source": "https://cdimage.ubuntu.com/xubuntu/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "xubuntu-26.10-minimal-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/xubuntu",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1135,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "lubuntu",
+   "name": "Lubuntu",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Official Ubuntu flavour with LXQt, aimed at older hardware.",
+   "homepage": "https://lubuntu.me/downloads/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:24Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop (LXQt)",
+     "url": "https://cdimage.ubuntu.com/lubuntu/releases/26.04/release/lubuntu-26.04.1-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "a8038585420f2270845549c6f493e0ec98e68d4b2c49571cbe500a4b5fab3062",
+      "source": "https://cdimage.ubuntu.com/lubuntu/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "lubuntu-26.04.1-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop (LXQt)",
+     "url": "https://cdimage.ubuntu.com/lubuntu/releases/26.10/release/lubuntu-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "fd71fb468451ff2a14914aeb344b530e7eb1d4f7c810f35d855ecbe68330b7eb",
+      "source": "https://cdimage.ubuntu.com/lubuntu/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "lubuntu-26.10-desktop-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/lubuntu",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1153,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntu-mate",
+   "name": "Ubuntu MATE",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Official Ubuntu flavour with the traditional MATE desktop.",
+   "homepage": "https://ubuntu-mate.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:25Z",
+   "status": "ok",
+   "version": "26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.10 · Desktop (MATE)",
+     "url": "https://cdimage.ubuntu.com/ubuntu-mate/releases/26.10/release/ubuntu-mate-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "383a61f97daa07bcc4f0081c99e39c6cfd2d5d4ddaceaa27330c2144b128044e",
+      "source": "https://cdimage.ubuntu.com/ubuntu-mate/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-mate-26.10-desktop-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/ubuntu-mate",
+   "error": null,
+   "diagnostics": [
+    "HTTP 404 Not Found for https://cdimage.ubuntu.com/ubuntu-mate/releases/26.04/release/"
+   ],
+   "duration_ms": 1117,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntu-budgie",
+   "name": "Ubuntu Budgie",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Official Ubuntu flavour with the modern Budgie desktop.",
+   "homepage": "https://ubuntubudgie.org/downloads/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:25Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop (Budgie)",
+     "url": "https://cdimage.ubuntu.com/ubuntu-budgie/releases/26.04/release/ubuntu-budgie-26.04.1-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "a0a712266e536246786a4e29f6d0d7328326b9b4b54f746202a8575208c23921",
+      "source": "https://cdimage.ubuntu.com/ubuntu-budgie/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-budgie-26.04.1-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop (Budgie)",
+     "url": "https://cdimage.ubuntu.com/ubuntu-budgie/releases/26.10/release/ubuntu-budgie-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "b9b278b0bd6afe65ceaf75c0e9af44aaab2682bb01513dbae4ec0661fb3a992d",
+      "source": "https://cdimage.ubuntu.com/ubuntu-budgie/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-budgie-26.10-desktop-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/ubuntu-budgie",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1114,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntu-unity",
+   "name": "Ubuntu Unity",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Official Ubuntu flavour keeping the classic Unity desktop.",
+   "homepage": "https://ubuntuunity.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:25Z",
+   "status": "ok",
+   "version": "26.04 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04 LTS · Desktop (Unity)",
+     "url": "https://cdimage.ubuntu.com/ubuntu-unity/releases/26.04/release/ubuntu-unity-26.04-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "b3c58a21a6936f709b7698d0fbd279489c174488dbba64ad837832d28d8bd5b0",
+      "source": "https://cdimage.ubuntu.com/ubuntu-unity/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-unity-26.04-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop (Unity)",
+     "url": "https://cdimage.ubuntu.com/ubuntu-unity/releases/26.10/release/ubuntu-unity-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "9c0b16093b2a77e0f6927bcaea2dbb3455f1b803e604156f9c393e2daf32cdf3",
+      "source": "https://cdimage.ubuntu.com/ubuntu-unity/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-unity-26.10-desktop-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/ubuntu-unity",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1103,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntu-cinnamon",
+   "name": "Ubuntu Cinnamon",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Official Ubuntu flavour with the Cinnamon desktop.",
+   "homepage": "https://ubuntucinnamon.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:26Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop (Cinnamon)",
+     "url": "https://cdimage.ubuntu.com/ubuntucinnamon/releases/26.04/release/ubuntucinnamon-26.04.1-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "ceb8156f6aabf597da4a98a9794a319d765b39c888a5200ae88f3915d22c8371",
+      "source": "https://cdimage.ubuntu.com/ubuntucinnamon/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntucinnamon-26.04.1-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop (Cinnamon)",
+     "url": "https://cdimage.ubuntu.com/ubuntucinnamon/releases/26.10/release/ubuntucinnamon-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "e0fe999fa11f666df7e9da38c4f90eae85cc8a01416af13e81ad81a22cbc6044",
+      "source": "https://cdimage.ubuntu.com/ubuntucinnamon/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntucinnamon-26.10-desktop-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/ubuntucinnamon",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1142,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "edubuntu",
+   "name": "Edubuntu",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Official Ubuntu flavour packed with education software.",
+   "homepage": "https://edubuntu.org/download",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:26Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop (GNOME)",
+     "url": "https://cdimage.ubuntu.com/edubuntu/releases/26.04/release/edubuntu-26.04.1-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "1bd6aa9285b4b0f15af69b281c35513305506a7743a6cb32bc22528856b694e2",
+      "source": "https://cdimage.ubuntu.com/edubuntu/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "edubuntu-26.04.1-desktop-amd64.iso"
+    },
+    {
+     "label": "26.10 · Desktop (GNOME)",
+     "url": "https://cdimage.ubuntu.com/edubuntu/releases/26.10/release/edubuntu-26.10-desktop-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "7e594a5f5dd9d55c34b90baa1069e1c3b633feaac51476733acd50f1953b650d",
+      "source": "https://cdimage.ubuntu.com/edubuntu/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "edubuntu-26.10-desktop-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com/edubuntu",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1141,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntudde",
+   "name": "UbuntuDDE",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Ubuntu remix with the Deepin desktop.",
+   "homepage": "https://ubuntudde.com/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "23.04",
+   "released": null,
+   "downloads": [
+    {
+     "label": "ubuntudde-23.04-amd64-desktop.iso",
+     "url": "https://repo.ubuntudde.com/releases/23.04/ubuntudde-23.04-amd64-desktop.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [
+      {
+       "url": "https://sourceforge.net/projects/ubuntudde/files/23.04/ubuntudde-23.04-amd64-desktop.iso/download",
+       "host": "sourceforge.net"
+      }
+     ],
+     "file": "ubuntudde-23.04-amd64-desktop.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://ubuntudde.com/download/",
+   "error": null,
+   "diagnostics": [
+    "checksums: no listing for https://repo.ubuntudde.com/releases/23.04/ (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1028)> (https://repo.ubuntudde.com/releases/23.04/))"
+   ],
+   "duration_ms": 10184,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "wubuntu",
+   "name": "Wubuntu",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Ubuntu-based distro styled to look like Windows.",
+   "homepage": "https://wubuntu.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "11.26.11",
+   "released": "2026-10-27",
+   "downloads": [
+    {
+     "label": "Noble",
+     "url": "https://sourceforge.net/projects/windows-linux/files/11.26-noble-lts/winux-11.26.11-noble-lts.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "winux-11.26.11-noble-lts.iso"
+    }
+   ],
+   "note": null,
+   "source": "sourceforge.net/projects/windows-linux",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 115,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntu-touch",
+   "name": "Ubuntu Touch",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Community mobile Ubuntu for phones and tablets.",
+   "homepage": "https://devices.ubuntu-touch.io/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "0.11.2",
+   "released": "2025-07-01",
+   "downloads": [
+    {
+     "label": "DEB installer",
+     "url": "https://github.com/ubports/ubports-installer/releases/download/0.11.2/ubports-installer_0.11.2_linux_amd64.deb",
+     "arch": "x86_64",
+     "size": 92155884,
+     "kind": "installer",
+     "checksum": {
+      "algo": "sha256",
+      "value": "aebc8a1fc14d998f16e774ff8f126c76a6133dc3bd8f9284d32c117329b4b177",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "ubports-installer_0.11.2_linux_amd64.deb"
+    },
+    {
+     "label": "APPIMAGE installer",
+     "url": "https://github.com/ubports/ubports-installer/releases/download/0.11.2/ubports-installer_0.11.2_linux_x86_64.AppImage",
+     "arch": "x86_64",
+     "size": 135072944,
+     "kind": "installer",
+     "checksum": {
+      "algo": "sha256",
+      "value": "376d8bf8a9e38ed180f6cca8e5a2e575b3fa2bc21757c099dedae9601c414986",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "ubports-installer_0.11.2_linux_x86_64.AppImage"
+    },
+    {
+     "label": "EXE installer",
+     "url": "https://github.com/ubports/ubports-installer/releases/download/0.11.2/ubports-installer_0.11.2_win_x64.exe",
+     "arch": "x86_64",
+     "size": 90978925,
+     "kind": "installer",
+     "checksum": {
+      "algo": "sha256",
+      "value": "e8cb3b8835a88cad08eebb3bd567f97d16cbefc4bf1ac5cfb2123905cea4b225",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "ubports-installer_0.11.2_win_x64.exe"
+    },
+    {
+     "label": "Supported devices",
+     "url": "https://devices.ubuntu-touch.io/",
+     "arch": null,
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": null
+    }
+   ],
+   "note": "Phone OS: flashed with the UBports Installer, not an ISO.",
+   "source": "github.com/ubports/ubports-installer",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 138,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "vanilla-os",
+   "name": "Vanilla OS",
+   "group": "Debian-based",
+   "parent": null,
+   "description": "Immutable, Debian-based GNOME desktop.",
+   "homepage": "https://vanillaos.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "3.0",
+   "released": "2026-08-24",
+   "downloads": [
+    {
+     "label": "GNOME",
+     "url": "https://github.com/Vanilla-OS/live-iso/releases/download/3.0/Vanilla-OS-3-stable-amd64.20261106.iso",
+     "arch": "x86_64",
+     "size": 1756446720,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "78e81fc55310edda40c6296b972da1508d76fed8f56ecaf889db311f6f20f70d",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "Vanilla-OS-3-stable-amd64.20261106.iso"
+    },
+    {
+     "label": "GNOME",
+     "url": "https://github.com/Vanilla-OS/live-iso/releases/download/3.0/Vanilla-OS-3-stable-arm64.20261106.iso",
+     "arch": "arm64",
+     "size": 1671327744,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "30fe483b54f1525d7382f414ce6695c5c3537ae55a9516c9154436fcefc9d610",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "Vanilla-OS-3-stable-arm64.20261106.iso"
+    }
+   ],
+   "note": null,
+   "source": "github.com/Vanilla-OS/live-iso",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 168,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "fedora",
+   "name": "Fedora",
+   "group": "Fedora-based",
+   "parent": null,
+   "description": "Cutting-edge community distro sponsored by Red Hat.",
+   "homepage": "https://fedoraproject.org/workstation/download",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "45",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Workstation (GNOME)",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2925092864,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "68338c6bfe4f0d64151f2e47efe9f44a8855ad05b460e56b844fb3fa2c9a3beb",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-Workstation-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "KDE Plasma",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/KDE/x86_64/iso/Fedora-KDE-Desktop-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 3543603200,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "79703d9f3b21a4f7873f2874ec129d6511cb00a08532d8f9b36daacaa96e97a5",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-KDE-Desktop-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "Budgie",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Budgie-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 3139418112,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "c91160f7d0d6ccd82faa6b8d96bd2e2dbc3ceec9ceabeee1a86ed1e243089375",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-Budgie-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "COSMIC",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-COSMIC-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 3256915968,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3b3a9d4537b089b9c5f56e9691b65cf1a32398d38366e58499e45d1f50719f84",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-COSMIC-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "Cinnamon",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Cinnamon-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 3339063296,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3916445a58bcc66f82851acbd6a689708c3be5fad7120183e94b864f838ffdd5",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-Cinnamon-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "KDE_Mobile",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-KDE-Mobile-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2691733504,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "5ca0f654993ac86fab58f59eebde58d27353f11eb0c7ae28a9ff9e7339e53785",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-KDE-Mobile-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "LXDE",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-LXDE-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2655266816,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "bbedd8f300f566f15805b0ef4209272a1a1c88327da65355d28a6e81381db834",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-LXDE-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "LXQt",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-LXQt-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2544365568,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "132d8519235fdc8e8d95aeb0b1a04fd329dc26ba49fae5d88ca393838d40b6cc",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-LXQt-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "MATE",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-MATE_Compiz-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 3361978368,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "f7526aca2874e32783f83bca839c37d591f6f216a3101964a6dc416fa5eb2193",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-MATE_Compiz-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "MiracleWM",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-MiracleWM-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2568001536,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "f059aa2878618643fe51f09de53cffd81f8797b5ea7bd4aae265bafc541ba344",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-MiracleWM-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "SoaS",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-SoaS-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2371909632,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "0ea1883fd856f67c05ade60e57471fb4ed65cadc90e96159df3685592b762c9c",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-SoaS-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "Sway",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Sway-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2442932224,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "41b26951ea25552ec68bc4c5b730da6d20d0803db31974cffc3b9424ab717351",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-Sway-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "Xfce",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Xfce-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 3002775552,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "66e695a5b1f4203822af220e30152c1e4837d640a3aabd51ac41c6ef2cb9180c",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-Xfce-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "i3",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-i3-Live-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2488913920,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "1eb553e22dc4c92f72d7d5ecebd213a80adbe400c5c4713a425f0a0a6e79b0e9",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-i3-Live-45-1.4.x86_64.iso"
+    },
+    {
+     "label": "Everything (net installer)",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/iso/Fedora-Everything-netinst-x86_64-45-1.4.iso",
+     "arch": "x86_64",
+     "size": 1261156352,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "42abc36792f91575b2f541db19110cc661864819031e57cd5f5c9ec764ebbddf",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-Everything-netinst-x86_64-45-1.4.iso"
+    }
+   ],
+   "note": null,
+   "source": "fedoraproject.org/releases.json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 219,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "fedora-kinoite",
+   "name": "Fedora Kinoite",
+   "group": "Fedora-based",
+   "parent": null,
+   "description": "Immutable Fedora with KDE Plasma.",
+   "homepage": "https://fedoraproject.org/atomic-desktops/kinoite/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "45",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Kinoite",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Kinoite/x86_64/iso/Fedora-Kinoite-Installer-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 3671287808,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "85a5fb08291c79d33b074126e9f7f2a8e79730a0782903bb590e8f8b4cf881e5",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-Kinoite-Installer-45-1.4.x86_64.iso"
+    }
+   ],
+   "note": null,
+   "source": "fedoraproject.org/releases.json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 73,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "fedora-silverblue",
+   "name": "Fedora Silverblue",
+   "group": "Fedora-based",
+   "parent": null,
+   "description": "Immutable Fedora with GNOME.",
+   "homepage": "https://fedoraproject.org/atomic-desktops/silverblue/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "45",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Silverblue",
+     "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Silverblue/x86_64/iso/Fedora-Silverblue-Installer-45-1.4.x86_64.iso",
+     "arch": "x86_64",
+     "size": 2957811712,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "cd221b750b4b74b3d559880bfa37df495d2154cdb9733ff5878f3b4a88032568",
+      "source": "fedoraproject.org/releases.json"
+     },
+     "mirrors": [],
+     "file": "Fedora-Silverblue-Installer-45-1.4.x86_64.iso"
+    }
+   ],
+   "note": null,
+   "source": "fedoraproject.org/releases.json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 0,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "almalinux",
+   "name": "AlmaLinux",
+   "group": "Fedora-based",
+   "parent": null,
+   "description": "Community, RHEL-compatible enterprise distribution.",
+   "homepage": "https://almalinux.org/get-almalinux/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "10.3",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Boot (net installer)",
+     "url": "https://repo.almalinux.org/almalinux/10.3/isos/x86_64/AlmaLinux-10.3-x86_64-boot.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "d842df0dca98a3bf79c84cfcce49505ba7a7f56f03dcb02639b8377410154f4d",
+      "source": "https://repo.almalinux.org/almalinux/10.3/isos/x86_64/CHECKSUM"
+     },
+     "mirrors": [],
+     "file": "AlmaLinux-10.3-x86_64-boot.iso"
+    },
+    {
+     "label": "DVD",
+     "url": "https://repo.almalinux.org/almalinux/10.3/isos/x86_64/AlmaLinux-10.3-x86_64-dvd.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "f74ae9c4a8e7e3e70147534856ea276f71649d16c70b7d3ec80d0905a7b93982",
+      "source": "https://repo.almalinux.org/almalinux/10.3/isos/x86_64/CHECKSUM"
+     },
+     "mirrors": [],
+     "file": "AlmaLinux-10.3-x86_64-dvd.iso"
+    },
+    {
+     "label": "Minimal",
+     "url": "https://repo.almalinux.org/almalinux/10.3/isos/x86_64/AlmaLinux-10.3-x86_64-minimal.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3fa350594c8b3d8200b5bb4c7bda23a8e05607ea482a06f9cc862f6f477c4965",
+      "source": "https://repo.almalinux.org/almalinux/10.3/isos/x86_64/CHECKSUM"
+     },
+     "mirrors": [],
+     "file": "AlmaLinux-10.3-x86_64-minimal.iso"
+    },
+    {
+     "label": "Live · GNOME",
+     "url": "https://repo.almalinux.org/almalinux/10.3/live/x86_64/AlmaLinux-10.3-x86_64-Live-GNOME.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "5caad6361cba4e5ac605ba80b770106e6066711b10eab44b96b40615759b75f5",
+      "source": "https://repo.almalinux.org/almalinux/10.3/live/x86_64/CHECKSUM"
+     },
+     "mirrors": [],
+     "file": "AlmaLinux-10.3-x86_64-Live-GNOME.iso"
+    },
+    {
+     "label": "Live · KDE Plasma",
+     "url": "https://repo.almalinux.org/almalinux/10.3/live/x86_64/AlmaLinux-10.3-x86_64-Live-KDE.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "7b21629af86f53f1817be48955c884526474ddad5bd1bafbff0c9223a86cfaa5",
+      "source": "https://repo.almalinux.org/almalinux/10.3/live/x86_64/CHECKSUM"
+     },
+     "mirrors": [],
+     "file": "AlmaLinux-10.3-x86_64-Live-KDE.iso"
+    }
+   ],
+   "note": null,
+   "source": "repo.almalinux.org",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 128,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "rocky",
+   "name": "Rocky Linux",
+   "group": "Fedora-based",
+   "parent": null,
+   "description": "RHEL-compatible enterprise distribution, community-governed by the RESF.",
+   "homepage": "https://rockylinux.org/download",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "10.3",
+   "released": null,
+   "downloads": [
+    {
+     "label": "DVD",
+     "url": "https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-dvd1.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "de2e4426cd5177ff9f4760bfa2b5b4dea44f771dfef5daeffde1680d6223e1d0",
+      "source": "https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-dvd1.iso.CHECKSUM"
+     },
+     "mirrors": [],
+     "file": "Rocky-10.3-x86_64-dvd1.iso"
+    },
+    {
+     "label": "Boot (net installer)",
+     "url": "https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-boot.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3018fdb8c0a648dbf3e13798b9afadae4f739b79d817b05d20277cfcb2dd7ada",
+      "source": "https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-boot.iso.CHECKSUM"
+     },
+     "mirrors": [],
+     "file": "Rocky-10.3-x86_64-boot.iso"
+    },
+    {
+     "label": "Minimal",
+     "url": "https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-minimal.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "878a3f92281d3eb91ca9d1a195794d47b5bce4e02a85f351c606709e98481cc4",
+      "source": "https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-minimal.iso.CHECKSUM"
+     },
+     "mirrors": [],
+     "file": "Rocky-10.3-x86_64-minimal.iso"
+    }
+   ],
+   "note": null,
+   "source": "download.rockylinux.org",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1292,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "centos-stream",
+   "name": "CentOS Stream",
+   "group": "Fedora-based",
+   "parent": null,
+   "description": "Upstream development branch for the next RHEL minor release.",
+   "homepage": "https://www.centos.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "10 (20261130.0)",
+   "released": "2026-11-30",
+   "downloads": [
+    {
+     "label": "DVD",
+     "url": "https://mirror.stream.centos.org/10-stream/BaseOS/x86_64/iso/CentOS-Stream-10-20261130.0-x86_64-dvd1.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "de83f1cd4a1b14df20cc649b08356091c40d15815f3f30276ca0f3b320a28a7d",
+      "source": "https://mirror.stream.centos.org/10-stream/BaseOS/x86_64/iso/CentOS-Stream-10-20261130.0-x86_64-dvd1.iso.SHA256SUM"
+     },
+     "mirrors": [],
+     "file": "CentOS-Stream-10-20261130.0-x86_64-dvd1.iso"
+    },
+    {
+     "label": "Boot (net installer)",
+     "url": "https://mirror.stream.centos.org/10-stream/BaseOS/x86_64/iso/CentOS-Stream-10-20261130.0-x86_64-boot.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "fe2723173be54a30dbae1158645490638a962bafa396d6d206657c0f6d1c91ee",
+      "source": "https://mirror.stream.centos.org/10-stream/BaseOS/x86_64/iso/CentOS-Stream-10-20261130.0-x86_64-boot.iso.SHA256SUM"
+     },
+     "mirrors": [],
+     "file": "CentOS-Stream-10-20261130.0-x86_64-boot.iso"
+    }
+   ],
+   "note": null,
+   "source": "mirror.stream.centos.org",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 222,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "bazzite",
+   "name": "Bazzite",
+   "group": "Fedora-based",
+   "parent": null,
+   "description": "Fedora Atomic-based gaming OS from Universal Blue.",
+   "homepage": "https://bazzite.gg/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "45.20261125",
+   "released": "2026-11-25",
+   "downloads": [
+    {
+     "label": "KDE Plasma · AMD/Intel GPU",
+     "url": "https://download.bazzite.gg/bazzite-stable-amd64.iso",
+     "arch": "x86_64",
+     "size": 7907770368,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "bazzite-stable-amd64.iso"
+    },
+    {
+     "label": "GNOME · AMD/Intel GPU",
+     "url": "https://download.bazzite.gg/bazzite-gnome-stable-amd64.iso",
+     "arch": "x86_64",
+     "size": 7037911040,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "bazzite-gnome-stable-amd64.iso"
+    },
+    {
+     "label": "KDE Plasma · NVIDIA (RTX/GTX 16+)",
+     "url": "https://download.bazzite.gg/bazzite-nvidia-open-stable-amd64.iso",
+     "arch": "x86_64",
+     "size": 8079671296,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "bazzite-nvidia-open-stable-amd64.iso"
+    },
+    {
+     "label": "KDE Plasma · NVIDIA (older)",
+     "url": "https://download.bazzite.gg/bazzite-nvidia-stable-amd64.iso",
+     "arch": "x86_64",
+     "size": 8233025536,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "bazzite-nvidia-stable-amd64.iso"
+    },
+    {
+     "label": "GNOME · NVIDIA (older)",
+     "url": "https://download.bazzite.gg/bazzite-gnome-nvidia-stable-amd64.iso",
+     "arch": "x86_64",
+     "size": 7364149248,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "bazzite-gnome-nvidia-stable-amd64.iso"
+    },
+    {
+     "label": "Handheld/HTPC (Deck) · KDE",
+     "url": "https://download.bazzite.gg/bazzite-deck-stable-amd64.iso",
+     "arch": "x86_64",
+     "size": 9589096448,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "bazzite-deck-stable-amd64.iso"
+    },
+    {
+     "label": "Handheld/HTPC (Deck) · GNOME",
+     "url": "https://download.bazzite.gg/bazzite-deck-gnome-stable-amd64.iso",
+     "arch": "x86_64",
+     "size": 8743288832,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "bazzite-deck-gnome-stable-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "github.com/ublue-os/bazzite + download.bazzite.gg",
+   "error": null,
+   "diagnostics": [
+    "not found: https://download.bazzite.gg/bazzite-gnome-nvidia-open-stable-amd64.iso"
+   ],
+   "duration_ms": 2800,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "qubes",
+   "name": "Qubes OS",
+   "group": "Fedora-based",
+   "parent": null,
+   "description": "Security through isolation using Xen virtual machines.",
+   "homepage": "https://www.qubes-os.org/downloads/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:27Z",
+   "status": "ok",
+   "version": "4.3.2",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Installer ISO",
+     "url": "https://mirrors.kernel.org/qubes/iso/Qubes-R4.3.2-x86_64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "13bc750b4635939acf68e37994c57e200e2a0035e6ad43fc917d239fdc726776",
+      "source": "https://mirrors.kernel.org/qubes/iso/Qubes-R4.3.2-x86_64.iso.DIGESTS"
+     },
+     "mirrors": [],
+     "file": "Qubes-R4.3.2-x86_64.iso"
+    }
+   ],
+   "note": null,
+   "source": "mirrors.kernel.org/qubes/iso",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 2590,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "freebsd",
+   "name": "FreeBSD",
+   "group": "BSD-based",
+   "parent": null,
+   "description": "Performance-focused Unix-like OS for servers and desktops (not Linux).",
+   "homepage": "https://www.freebsd.org/where/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:28Z",
+   "status": "ok",
+   "version": "15.1 / 14.5",
+   "released": null,
+   "downloads": [
+    {
+     "label": "15.1 · Installer (disc1)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-disc1.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "fa27646f05a1440fd26ffbb85e06a50bc86e128242a4e9cb7bb3ea76e1aa5fd9",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-15.1-RELEASE-amd64-disc1.iso"
+    },
+    {
+     "label": "15.1 · Installer + packages (DVD)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-dvd1.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "027504262c65e096d78bd345d74905a8a7216bbb3c6155d55634ae8328f76c5d",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-15.1-RELEASE-amd64-dvd1.iso"
+    },
+    {
+     "label": "15.1 · Boot only (net install)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-bootonly.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3e74120a59512cefc35840443bdd05087c8a010a27cf8a6fbb4f7450824f092e",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-15.1-RELEASE-amd64-bootonly.iso"
+    },
+    {
+     "label": "15.1 · USB image (memstick)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-memstick.img",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "26c6d5de1156e7a99df920d047578b504c4899865d91b1156b1de1a0c5239eae",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-15.1-RELEASE-amd64-memstick.img"
+    },
+    {
+     "label": "15.1 · USB image (mini, net install)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-mini-memstick.img",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "61c4a454eb799bc92fcef375d434c0d48721951c598e4cb91b5aa8faa30d7a40",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-15.1-RELEASE-amd64-mini-memstick.img"
+    },
+    {
+     "label": "14.5 · Installer (disc1)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/FreeBSD-14.5-RELEASE-amd64-disc1.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "a7f360c8dbd4727a8d3213ac85f6eb9b51ee4ed2577a2c31aaebbcae3d921d56",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-14.5-RELEASE-amd64-disc1.iso"
+    },
+    {
+     "label": "14.5 · Installer + packages (DVD)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/FreeBSD-14.5-RELEASE-amd64-dvd1.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "bda03fd9fe0cb09f19043d47a2686deacd495bd43fd620c6033ada3279f731e7",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-14.5-RELEASE-amd64-dvd1.iso"
+    },
+    {
+     "label": "14.5 · Boot only (net install)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/FreeBSD-14.5-RELEASE-amd64-bootonly.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "33dd8e0bc682a08fc22b67313f44f8932e0e4aef7d2c9004b75840d03c0f79e9",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-14.5-RELEASE-amd64-bootonly.iso"
+    },
+    {
+     "label": "14.5 · USB image (memstick)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/FreeBSD-14.5-RELEASE-amd64-memstick.img",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "910c718f7aefaa78ecd9f358755ee9cdf47201b8fef8cd203b0c0d4abd722682",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-14.5-RELEASE-amd64-memstick.img"
+    },
+    {
+     "label": "14.5 · USB image (mini, net install)",
+     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/FreeBSD-14.5-RELEASE-amd64-mini-memstick.img",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "9899968f9b48f36d91ec03ab3683e7c2c76e49d78da5edda3f0b2eb3c1343d3c",
+      "source": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.5/CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64"
+     },
+     "mirrors": [],
+     "file": "FreeBSD-14.5-RELEASE-amd64-mini-memstick.img"
+    }
+   ],
+   "note": null,
+   "source": "download.freebsd.org",
+   "error": null,
+   "diagnostics": [
+    "15.2: no RELEASE images yet (pre-release?)"
+   ],
+   "duration_ms": 414,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "openbsd",
+   "name": "OpenBSD",
+   "group": "BSD-based",
+   "parent": null,
+   "description": "Security-focused, code-audited Unix-like OS (not Linux).",
+   "homepage": "https://www.openbsd.org/faq/faq4.html#Download",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:29Z",
+   "status": "ok",
+   "version": "8.0",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Installer ISO (with sets)",
+     "url": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/install80.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "bc85d747c6ee4354d14fbfeee38087500386a2e9d86fa7b5ab13d840d902aa33",
+      "source": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256"
+     },
+     "mirrors": [],
+     "file": "install80.iso"
+    },
+    {
+     "label": "USB image (with sets)",
+     "url": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/install80.img",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "f64311b5bb1078a47fe62f1dca269061906d7318c7f0a2db36b4c0171993d7df",
+      "source": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256"
+     },
+     "mirrors": [],
+     "file": "install80.img"
+    },
+    {
+     "label": "CD ISO (net install)",
+     "url": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/cd80.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "f52aac4a19d1bb4a12712b4f169d0cfc41408a03f3a444d2e0e89886d2a2af51",
+      "source": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256"
+     },
+     "mirrors": [],
+     "file": "cd80.iso"
+    },
+    {
+     "label": "USB miniroot (net install)",
+     "url": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/miniroot80.img",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "fe268f373dacf249b36306096404aa578e0ceb950d08c19c5a1117806997399a",
+      "source": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256"
+     },
+     "mirrors": [],
+     "file": "miniroot80.img"
+    }
+   ],
+   "note": null,
+   "source": "cdn.openbsd.org",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 235,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "netbsd",
+   "name": "NetBSD",
+   "group": "BSD-based",
+   "parent": null,
+   "description": "Highly portable Unix-like OS that runs on many platforms (not Linux).",
+   "homepage": "https://www.netbsd.org/releases/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:29Z",
+   "status": "ok",
+   "version": "11.1",
+   "released": null,
+   "downloads": [
+    {
+     "label": "CD/DVD ISO",
+     "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha512",
+      "value": "1253d45638afe243b09718a3573597693d5c1bc086ae5618f863148dd2b2b9afdf57557231fd8404e34d17612d1d3a1e4be17d2adb426dfb70e98ebf0bbfcc0c",
+      "source": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/SHA512"
+     },
+     "mirrors": [],
+     "file": "NetBSD-11.1-amd64.iso"
+    },
+    {
+     "label": "Dvd",
+     "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-dvd.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha512",
+      "value": "822b23155dbd52935add2e7086085adf733a0cf86dfef7a7d540f36d241c4e8d8a04bf099ba62a2f7ab2bfea795cfb458ccff4c65fa4fa68ab26e9a784d23629",
+      "source": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/SHA512"
+     },
+     "mirrors": [],
+     "file": "NetBSD-11.1-amd64-dvd.iso"
+    },
+    {
+     "label": "USB install image",
+     "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha512",
+      "value": "77f6257a4d303a8e9409e5521587ff0cdc36a9d26e0a4d3776bca8c5bff4b108e928c24f2dbd354cd1b9fd35725dff3beaab4be6fb3013826ca9f687be167062",
+      "source": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/SHA512"
+     },
+     "mirrors": [],
+     "file": "NetBSD-11.1-amd64-install.img.gz"
+    },
+    {
+     "label": "USB install image (BIOS)",
+     "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-bios-install.img.gz",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha512",
+      "value": "547d65b8909d9dabdce737dae34cb1c5cccdb18a8013ed22bd0c1f2703f43977811b5bcadb8597a2889677f19946cd0a2a49b1a5ca31004d6b628433de83c7ad",
+      "source": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/SHA512"
+     },
+     "mirrors": [],
+     "file": "NetBSD-11.1-amd64-bios-install.img.gz"
+    },
+    {
+     "label": "Live image",
+     "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-live.img.gz",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha512",
+      "value": "7a65863f0d14cfcc5cc7d1e18f56a4b997d2a813cecdce5c766c169d906e4a692857b7922d5a7c222ca3977de44e56186893157225270bd15587bb640de70ee9",
+      "source": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/SHA512"
+     },
+     "mirrors": [],
+     "file": "NetBSD-11.1-amd64-live.img.gz"
+    }
+   ],
+   "note": null,
+   "source": "cdn.netbsd.org",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 656,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "opnsense",
+   "name": "OPNsense",
+   "group": "BSD-based",
+   "parent": null,
+   "description": "FreeBSD-based firewall and router platform (not Linux).",
+   "homepage": "https://opnsense.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:30Z",
+   "status": "ok",
+   "version": "26.7",
+   "released": null,
+   "downloads": [
+    {
+     "label": "DVD installer (ISO)",
+     "url": "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-dvd-amd64.iso.bz2",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "95cafedda6d5b22ce832e249dc2309110fbee19f813ad78cf28bb3d387186bfb",
+      "source": "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-checksums-amd64.sha256"
+     },
+     "mirrors": [],
+     "file": "OPNsense-26.7-dvd-amd64.iso.bz2"
+    },
+    {
+     "label": "USB installer (VGA)",
+     "url": "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-vga-amd64.img.bz2",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "d975ed876e0650f6a5bf30b2e97218c5eaa370bef6597b19f43e22c1b950d3fc",
+      "source": "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-checksums-amd64.sha256"
+     },
+     "mirrors": [],
+     "file": "OPNsense-26.7-vga-amd64.img.bz2"
+    },
+    {
+     "label": "USB installer (serial console)",
+     "url": "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-serial-amd64.img.bz2",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "259b441646f1b0d77075a7281e368fe7f4c980360498ed6bc23740bd83c67e32",
+      "source": "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-checksums-amd64.sha256"
+     },
+     "mirrors": [],
+     "file": "OPNsense-26.7-serial-amd64.img.bz2"
+    },
+    {
+     "label": "Nano (embedded/flash image)",
+     "url": "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-nano-amd64.img.bz2",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "28d5e2f37e40d87468a924e3006ef10e2ddc6de485b85333d9e3958c84d0cb9d",
+      "source": "https://pkg.opnsense.org/releases/26.7/OPNsense-26.7-checksums-amd64.sha256"
+     },
+     "mirrors": [],
+     "file": "OPNsense-26.7-nano-amd64.img.bz2"
+    }
+   ],
+   "note": "Images are bzip2-compressed; decompress before writing.",
+   "source": "pkg.opnsense.org/releases",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 888,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "alpine",
+   "name": "Alpine Linux",
+   "group": "Other",
+   "parent": null,
+   "description": "Small, security-oriented distro built on musl and BusyBox.",
+   "homepage": "https://www.alpinelinux.org/downloads/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:30Z",
+   "status": "ok",
+   "version": "3.24.4",
+   "released": "2026-11-05",
+   "downloads": [
+    {
+     "label": "Standard",
+     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-standard-3.24.4-x86_64.iso",
+     "arch": "x86_64",
+     "size": 370147328,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "92e3e4e4c6b8e265a889278de2a633c0f1456ca52820952666ecb395c3d23582",
+      "source": "latest-releases.yaml"
+     },
+     "mirrors": [],
+     "file": "alpine-standard-3.24.4-x86_64.iso"
+    },
+    {
+     "label": "Extended",
+     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-extended-3.24.4-x86_64.iso",
+     "arch": "x86_64",
+     "size": 1458192384,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "e14670256c008398f06e985ffa5f2844f4ecc1944b4a004f9dfc1b87265586ce",
+      "source": "latest-releases.yaml"
+     },
+     "mirrors": [],
+     "file": "alpine-extended-3.24.4-x86_64.iso"
+    },
+    {
+     "label": "Virtual",
+     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-virt-3.24.4-x86_64.iso",
+     "arch": "x86_64",
+     "size": 70254592,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "157d353f8e54252cad2d9812a0d56bb7fa2231fc154a110e1d180d7480ef8b4f",
+      "source": "latest-releases.yaml"
+     },
+     "mirrors": [],
+     "file": "alpine-virt-3.24.4-x86_64.iso"
+    },
+    {
+     "label": "Xen",
+     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-xen-3.24.4-x86_64.iso",
+     "arch": "x86_64",
+     "size": 1529937920,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "9af4af245fe59279b0d09b019b505b002e526de85fac5b632ea002e7710702a1",
+      "source": "latest-releases.yaml"
+     },
+     "mirrors": [],
+     "file": "alpine-xen-3.24.4-x86_64.iso"
+    }
+   ],
+   "note": null,
+   "source": "dl-cdn.alpinelinux.org latest-releases.yaml",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 153,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "haiku",
+   "name": "Haiku",
+   "group": "Other",
+   "parent": null,
+   "description": "Open-source successor to BeOS (not Linux).",
+   "homepage": "https://www.haiku-os.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:30Z",
+   "status": "ok",
+   "version": "R1/beta6",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Anyboot ISO (constructed URL)",
+     "url": "https://cdn.haiku-os.org/haiku-release/r1beta6/haiku-r1beta6-x86_64-anyboot.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "haiku-r1beta6-x86_64-anyboot.iso"
+    }
+   ],
+   "note": "Download URL built from the version on haiku-os.org/get-haiku.",
+   "source": "haiku-os.org/get-haiku",
+   "error": null,
+   "diagnostics": [
+    "#1 FetchError: URLError: <urlopen error [Errno 11001] getaddrinfo failed> (https://cdn.haiku-os.org/haiku-release/)",
+    "checksums: no listing for https://cdn.haiku-os.org/haiku-release/r1beta6/ (URLError: <urlopen error [Errno 11001] getaddrinfo failed> (https://cdn.haiku-os.org/haiku-release/r1beta6/))"
+   ],
+   "duration_ms": 84611,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "lfs",
+   "name": "Linux From Scratch",
+   "group": "Other",
+   "parent": null,
+   "description": "Step-by-step book for building Linux from source.",
+   "homepage": "https://www.linuxfromscratch.org/index.html",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:30Z",
+   "status": "partial",
+   "version": "12.4",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Book · SysVinit",
+     "url": "https://www.linuxfromscratch.org/lfs/view/stable/",
+     "arch": null,
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": "stable"
+    },
+    {
+     "label": "Book · systemd",
+     "url": "https://www.linuxfromscratch.org/lfs/view/stable-systemd/",
+     "arch": null,
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": "stable-systemd"
+    }
+   ],
+   "note": "A book for building Linux from source, not an image.",
+   "source": "linuxfromscratch.org",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 434,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "partial",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "nixos",
+   "name": "NixOS",
+   "group": "Other",
+   "parent": null,
+   "description": "Declarative, reproducible system built on the Nix package manager.",
+   "homepage": "https://nixos.org/download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:30Z",
+   "status": "ok",
+   "version": "26.05",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Graphical installer",
+     "url": "https://channels.nixos.org/nixos-26.05/latest-nixos-graphical-x86_64-linux.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "df843b08817cab983c5264bf928f7656559fd84bf1f5257e6caad25e38e0706b",
+      "source": "https://channels.nixos.org/nixos-26.05/latest-nixos-graphical-x86_64-linux.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "latest-nixos-graphical-x86_64-linux.iso"
+    },
+    {
+     "label": "Minimal installer (no desktop)",
+     "url": "https://channels.nixos.org/nixos-26.05/latest-nixos-minimal-x86_64-linux.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "6552e2d24618454b3b551517c0487490496b9dd967c594e81ea70d09442665cb",
+      "source": "https://channels.nixos.org/nixos-26.05/latest-nixos-minimal-x86_64-linux.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "latest-nixos-minimal-x86_64-linux.iso"
+    }
+   ],
+   "note": null,
+   "source": "https://nixos.org/download/",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 728,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "opensuse",
+   "name": "openSUSE",
+   "group": "Other",
+   "parent": null,
+   "description": "Tumbleweed (rolling) and Leap (stable) from SUSE's community.",
+   "homepage": "https://www.opensuse.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:31Z",
+   "status": "ok",
+   "version": "Leap 42.3 / Tumbleweed 20261128",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Tumbleweed · Offline (DVD)",
+     "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-DVD-x86_64-Current.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "205438f3e0128973fe70325c6ba175bfdfb592926ca590957e27d5b8a875db19",
+      "source": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-DVD-x86_64-Current.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "openSUSE-Tumbleweed-DVD-x86_64-Current.iso"
+    },
+    {
+     "label": "Tumbleweed · Net installer",
+     "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-NET-x86_64-Current.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "c58b0003aed2a628fea0c141fe6669dc44ddb4cd1a59cde0ca4b82a0e2136c1a",
+      "source": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-NET-x86_64-Current.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "openSUSE-Tumbleweed-NET-x86_64-Current.iso"
+    },
+    {
+     "label": "Tumbleweed · Live · KDE Plasma",
+     "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-KDE-Live-x86_64-Current.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "afacabfe1274dedbd7146f02007e28777d8e26a2fa40694c3decd58799632187",
+      "source": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-KDE-Live-x86_64-Current.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "openSUSE-Tumbleweed-KDE-Live-x86_64-Current.iso"
+    },
+    {
+     "label": "Tumbleweed · Live · GNOME",
+     "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-GNOME-Live-x86_64-Current.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3285ad14817125ed6406af6f6d611e552272a79bc2b4ffd652a98ee3be3f4753",
+      "source": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-GNOME-Live-x86_64-Current.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "openSUSE-Tumbleweed-GNOME-Live-x86_64-Current.iso"
+    },
+    {
+     "label": "Tumbleweed · Live · Xfce",
+     "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-XFCE-Live-x86_64-Current.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "eb6c6aa64cad91ac5fff2fef4a95dd2a5f285fa82ee8a1323f26e12fbbee22ab",
+      "source": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-XFCE-Live-x86_64-Current.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "openSUSE-Tumbleweed-XFCE-Live-x86_64-Current.iso"
+    },
+    {
+     "label": "Leap 42.3 · Offline",
+     "url": "https://download.opensuse.org/distribution/leap/42.3/iso/openSUSE-Leap-42.3-DVD-x86_64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "195baca6c5f3b7f3ad4d7984a7f7bd5c4a37be2eb67e58b65d07ac3a2b599e83",
+      "source": "https://download.opensuse.org/distribution/leap/42.3/iso/openSUSE-Leap-42.3-DVD-x86_64.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "openSUSE-Leap-42.3-DVD-x86_64.iso"
+    },
+    {
+     "label": "Leap 42.3 · Online/Net",
+     "url": "https://download.opensuse.org/distribution/leap/42.3/iso/openSUSE-Leap-42.3-NET-x86_64.iso",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "d1a17116cf33a5582b83ef479d7b151b33938e60f07eebc544abf162e2aa5c12",
+      "source": "https://download.opensuse.org/distribution/leap/42.3/iso/openSUSE-Leap-42.3-NET-x86_64.iso.sha256"
+     },
+     "mirrors": [],
+     "file": "openSUSE-Leap-42.3-NET-x86_64.iso"
+    }
+   ],
+   "note": null,
+   "source": "download.opensuse.org",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 7096,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "minix3",
+   "name": "MINIX 3",
+   "group": "Other",
+   "parent": null,
+   "description": "Microkernel Unix-like OS for reliability research (not Linux).",
+   "homepage": "https://www.minix3.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:31Z",
+   "status": "ok",
+   "version": "3.3.0",
+   "released": null,
+   "downloads": [
+    {
+     "label": "R3.3.0",
+     "url": "http://download.minix3.org/iso/minix_R3.3.0-588a35b.iso.bz2",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "minix_R3.3.0-588a35b.iso.bz2"
+    },
+    {
+     "label": "R3.2.1",
+     "url": "http://download.minix3.org/iso/minix_R3.2.1-972156d.iso.bz2",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "minix_R3.2.1-972156d.iso.bz2"
+    }
+   ],
+   "note": null,
+   "source": "https://wiki.minix3.org/doku.php?id=www:download:start",
+   "error": null,
+   "diagnostics": [
+    "checksums: none published for minix_R3.2.1-972156d.iso.bz2, minix_R3.3.0-588a35b.iso.bz2"
+   ],
+   "duration_ms": 207,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "redox",
+   "name": "Redox OS",
+   "group": "Other",
+   "parent": null,
+   "description": "Unix-like microkernel OS written in Rust (not Linux).",
+   "homepage": "https://www.redox-os.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:31Z",
+   "status": "ok",
+   "version": "0.9.0",
+   "released": null,
+   "downloads": [
+    {
+     "label": "Demo · Hard drive image",
+     "url": "https://static.redox-os.org/releases/0.9.0/x86_64/redox_demo_x86_64_2024-09-07_1225_harddrive.img.zst",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "b0a00d0d68e9feab8313c507b93f635c79e13eee37eaa0eefa0b2a2d6e54a6b7",
+      "source": "https://static.redox-os.org/releases/0.9.0/x86_64/SHA256SUM"
+     },
+     "mirrors": [],
+     "file": "redox_demo_x86_64_2024-09-07_1225_harddrive.img.zst"
+    },
+    {
+     "label": "Demo · Live ISO",
+     "url": "https://static.redox-os.org/releases/0.9.0/x86_64/redox_demo_x86_64_2024-09-07_1225_livedisk.iso.zst",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "8a333ad7fedc653c0b4e8e0346f499d7c326dfd3270ce3abb6528c8f65f06527",
+      "source": "https://static.redox-os.org/releases/0.9.0/x86_64/SHA256SUM"
+     },
+     "mirrors": [],
+     "file": "redox_demo_x86_64_2024-09-07_1225_livedisk.iso.zst"
+    },
+    {
+     "label": "Desktop · Hard drive image",
+     "url": "https://static.redox-os.org/releases/0.9.0/x86_64/redox_desktop_x86_64_2024-09-07_1225_harddrive.img.zst",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "60fb8e419db297319de5f5fd932bf2bb7277212d816fb9802b2861814d5eb4a9",
+      "source": "https://static.redox-os.org/releases/0.9.0/x86_64/SHA256SUM"
+     },
+     "mirrors": [],
+     "file": "redox_desktop_x86_64_2024-09-07_1225_harddrive.img.zst"
+    },
+    {
+     "label": "Desktop · Live ISO",
+     "url": "https://static.redox-os.org/releases/0.9.0/x86_64/redox_desktop_x86_64_2024-09-07_1225_livedisk.iso.zst",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "0b63f7e138c7b0ad08e1d7f4c4779b20427673a01fe25603b93659605e029bc9",
+      "source": "https://static.redox-os.org/releases/0.9.0/x86_64/SHA256SUM"
+     },
+     "mirrors": [],
+     "file": "redox_desktop_x86_64_2024-09-07_1225_livedisk.iso.zst"
+    },
+    {
+     "label": "Server · Hard drive image",
+     "url": "https://static.redox-os.org/releases/0.9.0/x86_64/redox_server_x86_64_2024-09-07_1225_harddrive.img.zst",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "04f882a91b67d0c689973d22a638196652a193df87c359ffb5a87b31bf863539",
+      "source": "https://static.redox-os.org/releases/0.9.0/x86_64/SHA256SUM"
+     },
+     "mirrors": [],
+     "file": "redox_server_x86_64_2024-09-07_1225_harddrive.img.zst"
+    },
+    {
+     "label": "Server · Live ISO",
+     "url": "https://static.redox-os.org/releases/0.9.0/x86_64/redox_server_x86_64_2024-09-07_1225_livedisk.iso.zst",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "a73c3783a72a15eba8dd85dee941298cdd34e125a37008a3bcc7227b5f073e93",
+      "source": "https://static.redox-os.org/releases/0.9.0/x86_64/SHA256SUM"
+     },
+     "mirrors": [],
+     "file": "redox_server_x86_64_2024-09-07_1225_livedisk.iso.zst"
+    }
+   ],
+   "note": null,
+   "source": "static.redox-os.org/releases",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 402,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "rpi-os",
+   "name": "Raspberry Pi OS",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Official Debian-based OS for Raspberry Pi.",
+   "homepage": "https://www.raspberrypi.com/software/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:31Z",
+   "status": "ok",
+   "version": "trixie 2026-11-30",
+   "released": "2026-11-30",
+   "downloads": [
+    {
+     "label": "Raspberry Pi OS (64-bit)",
+     "url": "https://downloads.raspberrypi.com/raspios_arm64/images/raspios_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64.img.xz",
+     "arch": "arm64",
+     "size": 1181933160,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "2026-11-30-raspios-trixie-arm64.img.xz"
+    },
+    {
+     "label": "Raspberry Pi OS Lite (64-bit)",
+     "url": "https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.img.xz",
+     "arch": "arm64",
+     "size": 544720048,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "2026-11-30-raspios-trixie-arm64-lite.img.xz"
+    },
+    {
+     "label": "Raspberry Pi OS Full (64-bit)",
+     "url": "https://downloads.raspberrypi.com/raspios_full_arm64/images/raspios_full_arm64-2026-10-06/2026-10-06-raspios-trixie-arm64-full.img.xz",
+     "arch": "arm64",
+     "size": 2064882780,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "2026-10-06-raspios-trixie-arm64-full.img.xz"
+    },
+    {
+     "label": "Raspberry Pi OS (Legacy, 64-bit)",
+     "url": "https://downloads.raspberrypi.com/raspios_oldstable_arm64/images/raspios_oldstable_arm64-2026-11-30/2026-11-30-raspios-bookworm-arm64.img.xz",
+     "arch": "arm64",
+     "size": 1226798820,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "2026-11-30-raspios-bookworm-arm64.img.xz"
+    },
+    {
+     "label": "Raspberry Pi OS (Legacy, 64-bit) Lite",
+     "url": "https://downloads.raspberrypi.com/raspios_oldstable_lite_arm64/images/raspios_oldstable_lite_arm64-2026-11-30/2026-11-30-raspios-bookworm-arm64-lite.img.xz",
+     "arch": "arm64",
+     "size": 446163760,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "2026-11-30-raspios-bookworm-arm64-lite.img.xz"
+    },
+    {
+     "label": "Raspberry Pi OS (Legacy, 64-bit) Full",
+     "url": "https://downloads.raspberrypi.com/raspios_oldstable_full_arm64/images/raspios_oldstable_full_arm64-2026-10-06/2026-10-06-raspios-bookworm-arm64-full.img.xz",
+     "arch": "arm64",
+     "size": 3645822860,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "2026-10-06-raspios-bookworm-arm64-full.img.xz"
+    }
+   ],
+   "note": null,
+   "source": "https://downloads.raspberrypi.com/os_list_imagingutility_v4.json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 626,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "pi-apps",
+   "name": "Pi-Apps",
+   "group": "Raspberry Pi",
+   "parent": "rpi-os",
+   "description": "App store for Raspberry Pi OS.",
+   "homepage": "https://pi-apps.io/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:32Z",
+   "status": "partial",
+   "version": "commit 4379b75",
+   "released": "2026-12-01",
+   "downloads": [
+    {
+     "label": "Install instructions",
+     "url": "https://pi-apps.io/install/",
+     "arch": "arm64",
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": "install"
+    }
+   ],
+   "note": "App store installed on Raspberry Pi OS via script.",
+   "source": "github.com/Botspot/pi-apps",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 224,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "partial",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "pikiss",
+   "name": "PiKISS",
+   "group": "Raspberry Pi",
+   "parent": "rpi-os",
+   "description": "Scripts that simplify installing software on a Pi.",
+   "homepage": "https://github.com/jmcerrejon/PiKISS",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:32Z",
+   "status": "partial",
+   "version": "commit e28d86a",
+   "released": "2026-11-22",
+   "downloads": [
+    {
+     "label": "Repository",
+     "url": "https://github.com/jmcerrejon/PiKISS",
+     "arch": "arm64",
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": "PiKISS"
+    }
+   ],
+   "note": "Script collection installed via git clone.",
+   "source": "github.com/jmcerrejon/PiKISS",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 279,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "partial",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "dietpi",
+   "name": "DietPi",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Lightweight, optimized Debian for single-board computers.",
+   "homepage": "https://dietpi.com/#download",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:32Z",
+   "status": "ok",
+   "version": "10.9",
+   "released": "2026-11-21",
+   "downloads": [
+    {
+     "label": "DietPi_RPi234-ARMv8-Trixie.img.xz",
+     "url": "https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "eb60e9b6afe90ee1173ed03cd9115c09da93b902a846d1ee25366f37ade56779",
+      "source": "https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie.img.xz.sha256"
+     },
+     "mirrors": [],
+     "file": "DietPi_RPi234-ARMv8-Trixie.img.xz"
+    },
+    {
+     "label": "DietPi_RPi234-ARMv8-Trixie_Amiberry.img.xz",
+     "url": "https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie_Amiberry.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "4abd7c15a08141f7c57fabfee2a597538bf04492c6f46c2084e76f56a892eb4e",
+      "source": "https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie_Amiberry.img.xz.sha256"
+     },
+     "mirrors": [],
+     "file": "DietPi_RPi234-ARMv8-Trixie_Amiberry.img.xz"
+    },
+    {
+     "label": "DietPi_RPi234-ARMv8-Trixie_AlloGUI.img.xz",
+     "url": "https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie_AlloGUI.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "3b685ccf2f1321dafd8629a28383ee43831ab2c783f11087724420c1cc8ea9bb",
+      "source": "https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie_AlloGUI.img.xz.sha256"
+     },
+     "mirrors": [],
+     "file": "DietPi_RPi234-ARMv8-Trixie_AlloGUI.img.xz"
+    },
+    {
+     "label": "DietPi_RPi5-ARMv8-Trixie.img.xz",
+     "url": "https://dietpi.com/downloads/images/DietPi_RPi5-ARMv8-Trixie.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "7ddad0940dcfbf123db52a80797f8055c7c92073b0c8cabc395e1ab6ebb6cd23",
+      "source": "https://dietpi.com/downloads/images/DietPi_RPi5-ARMv8-Trixie.img.xz.sha256"
+     },
+     "mirrors": [],
+     "file": "DietPi_RPi5-ARMv8-Trixie.img.xz"
+    },
+    {
+     "label": "DietPi_RPi5-ARMv8-Trixie_Amiberry.img.xz",
+     "url": "https://dietpi.com/downloads/images/DietPi_RPi5-ARMv8-Trixie_Amiberry.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "a00f945a4b1f5cedb6110bdb53fabc218508a40ec33bdaaeb5d1dfda8aeb900e",
+      "source": "https://dietpi.com/downloads/images/DietPi_RPi5-ARMv8-Trixie_Amiberry.img.xz.sha256"
+     },
+     "mirrors": [],
+     "file": "DietPi_RPi5-ARMv8-Trixie_Amiberry.img.xz"
+    },
+    {
+     "label": "DietPi_RPi5-ARMv8-Trixie_AlloGUI.img.xz",
+     "url": "https://dietpi.com/downloads/images/DietPi_RPi5-ARMv8-Trixie_AlloGUI.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "2b6046317a873e9a521571aec8baa1c2535b34d3447ccfbbd0d73af8f5631777",
+      "source": "https://dietpi.com/downloads/images/DietPi_RPi5-ARMv8-Trixie_AlloGUI.img.xz.sha256"
+     },
+     "mirrors": [],
+     "file": "DietPi_RPi5-ARMv8-Trixie_AlloGUI.img.xz"
+    }
+   ],
+   "note": null,
+   "source": "github.com/MichaIng/DietPi + dietpi.com",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1189,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "home-assistant",
+   "name": "Home Assistant OS",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Home automation appliance OS for Pi and PC.",
+   "homepage": "https://www.home-assistant.io/installation/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:32Z",
+   "status": "ok",
+   "version": "18.5",
+   "released": "2026-11-06",
+   "downloads": [
+    {
+     "label": "Raspberry Pi 5",
+     "url": "https://github.com/home-assistant/operating-system/releases/download/18.5/haos_rpi5-64-18.5.img.xz",
+     "arch": "arm64",
+     "size": 342243184,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "79004a2fda343f7cb9e6c510bfc56acac25f684d2ad20b7b116ef17c4c4b0136",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "haos_rpi5-64-18.5.img.xz"
+    },
+    {
+     "label": "Raspberry Pi 4",
+     "url": "https://github.com/home-assistant/operating-system/releases/download/18.5/haos_rpi4-64-18.5.img.xz",
+     "arch": "arm64",
+     "size": 332066384,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "779431180f4dbe4d2c33801e6bfe1d6fbff9ff4434f56a15282d0f23d45bdef8",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "haos_rpi4-64-18.5.img.xz"
+    },
+    {
+     "label": "Raspberry Pi 3",
+     "url": "https://github.com/home-assistant/operating-system/releases/download/18.5/haos_rpi3-64-18.5.img.xz",
+     "arch": "arm64",
+     "size": 320656368,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "7f5871f0d5c8cd057521130d8f472782b24ebc628b530595146dcbb34addaf59",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "haos_rpi3-64-18.5.img.xz"
+    }
+   ],
+   "note": null,
+   "source": "github.com/home-assistant/operating-system",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 139,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "fydeos",
+   "name": "FydeOS",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "ChromiumOS-based OS with Android app support.",
+   "homepage": "https://fydeos.io/download/sbc/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:32Z",
+   "status": "manual",
+   "version": null,
+   "released": null,
+   "downloads": [
+    {
+     "label": "Download page",
+     "url": "https://fydeos.io/download/sbc/",
+     "arch": null,
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": "sbc"
+    }
+   ],
+   "note": "No source gave both a version and a direct image link.",
+   "source": "https://fydeos.io/download/sbc/",
+   "error": null,
+   "diagnostics": [
+    "#1 https://fydeos.io/download/sbc/: no version or image links found",
+    "#2 https://fydeos.io/download/sbc/: no version or image links found"
+   ],
+   "duration_ms": 719,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "manual",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "lakka",
+   "name": "Lakka",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Turns a Pi into a retro console with RetroArch.",
+   "homepage": "https://www.lakka.tv/get/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:33Z",
+   "status": "ok",
+   "version": "6.1",
+   "released": null,
+   "downloads": [
+    {
+     "label": "RPi5",
+     "url": "https://le.builds.lakka.tv/RPi5.aarch64/Lakka-RPi5.aarch64-6.1.img.gz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "b2fd310742c612b6f7f221540518f03845a75f8e5d0b55c0c2abeb81da8c5bb3",
+      "source": "https://le.builds.lakka.tv/RPi5.aarch64/Lakka-RPi5.aarch64-6.1.img.gz.sha256"
+     },
+     "mirrors": [],
+     "file": "Lakka-RPi5.aarch64-6.1.img.gz"
+    },
+    {
+     "label": "RPi4",
+     "url": "https://le.builds.lakka.tv/RPi4.aarch64/Lakka-RPi4.aarch64-6.1.img.gz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "9e541bd8d092c63a65c5b7c66295ff9d3c3fc073d6bb6229560526c1c505ca11",
+      "source": "https://le.builds.lakka.tv/RPi4.aarch64/Lakka-RPi4.aarch64-6.1.img.gz.sha256"
+     },
+     "mirrors": [],
+     "file": "Lakka-RPi4.aarch64-6.1.img.gz"
+    }
+   ],
+   "note": null,
+   "source": "le.builds.lakka.tv",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 1388,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "max2play",
+   "name": "Max2Play",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Pi image for audio streaming and media playback.",
+   "homepage": "https://www.max2play.com/en/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:33Z",
+   "status": "manual",
+   "version": null,
+   "released": null,
+   "downloads": [
+    {
+     "label": "Download page",
+     "url": "https://www.max2play.com/en/",
+     "arch": null,
+     "size": null,
+     "kind": "page",
+     "checksum": null,
+     "mirrors": [],
+     "file": "en"
+    }
+   ],
+   "note": "No source gave both a version and a direct image link.",
+   "source": "https://www.max2play.com/en/getting-started/",
+   "error": null,
+   "diagnostics": [
+    "#1 https://www.max2play.com/en/getting-started/: no version or image links found",
+    "#2 https://www.max2play.com/en/: no version or image links found"
+   ],
+   "duration_ms": 422,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "manual",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "motioneyeos",
+   "name": "motionEyeOS",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Video surveillance OS for Pi cameras (archived).",
+   "homepage": "https://github.com/motioneye-project/motioneyeos",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:33Z",
+   "status": "ok",
+   "version": "20200606",
+   "released": "2020-06-07",
+   "downloads": [
+    {
+     "label": "raspberrypi3",
+     "url": "https://github.com/motioneye-project/motioneyeos/releases/download/20200606/motioneyeos-raspberrypi3-20200606.img.xz",
+     "arch": "armhf",
+     "size": 61856552,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "motioneyeos-raspberrypi3-20200606.img.xz"
+    },
+    {
+     "label": "raspberrypi4",
+     "url": "https://github.com/motioneye-project/motioneyeos/releases/download/20200606/motioneyeos-raspberrypi4-20200606.img.xz",
+     "arch": "armhf",
+     "size": 59583792,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "motioneyeos-raspberrypi4-20200606.img.xz"
+    }
+   ],
+   "note": "Project archived; no new releases. Pi images are 32-bit.",
+   "source": "github.com/motioneye-project/motioneyeos",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 226,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "octopi",
+   "name": "OctoPi (OctoPrint)",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Pi image that runs OctoPrint to control 3D printers.",
+   "homepage": "https://octoprint.org/download/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:33Z",
+   "status": "ok",
+   "version": "1.1.0",
+   "released": "2026-11-25",
+   "downloads": [
+    {
+     "label": "OctoPi (stable)",
+     "url": "https://github.com/OctoPrint/OctoPi-UpToDate/releases/download/1.1.0-2.0.2-20261125123324/octopi-1.1.0-2.0.2-20261125123324.zip",
+     "arch": "armhf",
+     "size": 1371289772,
+     "kind": "archive",
+     "checksum": {
+      "algo": "sha256",
+      "value": "cb5d1d8c0de589de43cee298df6821fb2b0629d7150d1107087d85b8c57ef4fc",
+      "source": "Raspberry Pi Imager catalogue"
+     },
+     "mirrors": [],
+     "file": "octopi-1.1.0-2.0.2-20261125123324.zip"
+    },
+    {
+     "label": "OctoPi (new experimental camera stack)",
+     "url": "https://github.com/OctoPrint/OctoPi-UpToDate/releases/download/1.1.0-2.0.2-20261125151317/octopi-1.1.0-2.0.2-20261125151317.zip",
+     "arch": "armhf",
+     "size": 1376339788,
+     "kind": "archive",
+     "checksum": {
+      "algo": "sha256",
+      "value": "7728114f1f92d7b65857d4c1e2738aa5cb217111b999501de1b549329f161b25",
+      "source": "Raspberry Pi Imager catalogue"
+     },
+     "mirrors": [],
+     "file": "octopi-1.1.0-2.0.2-20261125151317.zip"
+    },
+    {
+     "label": "OctoPi-Klipper (stable)",
+     "url": "https://github.com/guysoft/OctoPi-Klipper-CustoPiZer/releases/download/1.1.0.klipper.20250830231929/octopi-1.1.0-klipper-20250830231929.zip",
+     "arch": "armhf",
+     "size": 2026899466,
+     "kind": "archive",
+     "checksum": {
+      "algo": "sha256",
+      "value": "b7fecbdaa312862641a9297952adc9e38ae022638ad420023a5da5b8689c1486",
+      "source": "Raspberry Pi Imager catalogue"
+     },
+     "mirrors": [],
+     "file": "octopi-1.1.0-klipper-20250830231929.zip"
+    }
+   ],
+   "note": "No 64-bit image in Raspberry Pi Imager; showing what is listed.",
+   "source": "https://downloads.raspberrypi.com/os_list_imagingutility_v4.json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 0,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "recalbox",
+   "name": "Recalbox",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Retro-gaming OS with a console-style interface.",
+   "homepage": "https://www.recalbox.com/download/stable/rpi/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:33Z",
+   "status": "ok",
+   "version": "2026-11-18",
+   "released": "2026-11-18",
+   "downloads": [
+    {
+     "label": "Recalbox - Raspberry Pi 5",
+     "url": "https://upgrade.recalbox.com/latest/rpi-imager/rpi5_64/recalbox-rpi5_64.img.xz",
+     "arch": "arm64",
+     "size": 1572764952,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "273a5f34dd23e658870001f48cb3c72be068d7186d1d9dcce368869f941e2e99",
+      "source": "Raspberry Pi Imager catalogue"
+     },
+     "mirrors": [],
+     "file": "recalbox-rpi5_64.img.xz"
+    },
+    {
+     "label": "Recalbox - Raspberry Pi 4 / 400 / CM4 / GPiCase2 / PiBoyDMG",
+     "url": "https://upgrade.recalbox.com/latest/rpi-imager/rpi4_64/recalbox-rpi4_64.img.xz",
+     "arch": "arm64",
+     "size": 1553882888,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "0ed42fc41238510a25d88d20d1fd72bbfaf8a2edc3143b2acb7c3004a4855c91",
+      "source": "Raspberry Pi Imager catalogue"
+     },
+     "mirrors": [],
+     "file": "recalbox-rpi4_64.img.xz"
+    }
+   ],
+   "note": null,
+   "source": "https://downloads.raspberrypi.com/os_list_imagingutility_v4.json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 0,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "retropie",
+   "name": "RetroPie",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Retro-gaming setup built on EmulationStation and RetroArch.",
+   "homepage": "https://retropie.org.uk/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:33Z",
+   "status": "ok",
+   "version": "4.8",
+   "released": "2022-03-14",
+   "downloads": [
+    {
+     "label": "RetroPie 4.8 (RPI 1/Zero)",
+     "url": "https://github.com/RetroPie/RetroPie-Setup/releases/download/4.8/retropie-buster-4.8-rpi1_zero.img.gz",
+     "arch": "armhf",
+     "size": 888455268,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "retropie-buster-4.8-rpi1_zero.img.gz"
+    },
+    {
+     "label": "RetroPie 4.8 (RPI 2/3/Zero 2 W)",
+     "url": "https://github.com/RetroPie/RetroPie-Setup/releases/download/4.8/retropie-buster-4.8-rpi2_3_zero2w.img.gz",
+     "arch": "armhf",
+     "size": 896752019,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "retropie-buster-4.8-rpi2_3_zero2w.img.gz"
+    },
+    {
+     "label": "RetroPie 4.8 (RPI 4/400)",
+     "url": "https://github.com/RetroPie/RetroPie-Setup/releases/download/4.8/retropie-buster-4.8-rpi4_400.img.gz",
+     "arch": "armhf",
+     "size": 900728157,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "retropie-buster-4.8-rpi4_400.img.gz"
+    }
+   ],
+   "note": "No 64-bit image in Raspberry Pi Imager; showing what is listed.",
+   "source": "https://downloads.raspberrypi.com/os_list_imagingutility_v4.json",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 0,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "twisteros",
+   "name": "TwisterOS",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Pi OS remix with Windows- and macOS-style themes.",
+   "homepage": "https://twisteros.com/downloads/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:33Z",
+   "status": "partial",
+   "version": null,
+   "released": null,
+   "downloads": [
+    {
+     "label": "TwisterOSv3-1-0.img.xz",
+     "url": "https://archive.org/download/twister-osv-3-1-0.img/TwisterOSv3-1-0.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "TwisterOSv3-1-0.img.xz"
+    },
+    {
+     "label": "Twister OS Armbian version 2.0.3",
+     "url": "https://archive.org/download/twister-osarmbian-v-2-0-3.img/TwisterOSArmbianV2-0-3.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "TwisterOSArmbianV2-0-3.img.xz"
+    },
+    {
+     "label": "Twister OS Armbian version 2.0.3",
+     "url": "https://archive.org/download/twister-os-203-n-2p-final.img/TwisterOS203-n2p-FINAL.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": null,
+     "mirrors": [],
+     "file": "TwisterOS203-n2p-FINAL.img.xz"
+    }
+   ],
+   "note": "No source gave both a version and a direct image link.",
+   "source": "https://twisteros.com/downloads/",
+   "error": null,
+   "diagnostics": [
+    "#1 https://twisteros.com/downloads/: no version found",
+    "#2 https://twisteros.com/downloads/: no version or image links found",
+    "checksums: none published for TwisterOSv3-1-0.img.xz",
+    "checksums: none published for TwisterOSArmbianV2-0-3.img.xz",
+    "checksums: none published for TwisterOS203-n2p-FINAL.img.xz"
+   ],
+   "duration_ms": 1396,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "partial",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ubuntu-rpi",
+   "name": "Ubuntu for Raspberry Pi",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Ubuntu Desktop and Server images for Raspberry Pi.",
+   "homepage": "https://ubuntu.com/download/raspberry-pi",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:33Z",
+   "status": "ok",
+   "version": "26.04.1 LTS / 26.10",
+   "released": null,
+   "downloads": [
+    {
+     "label": "26.04.1 LTS · Desktop",
+     "url": "https://cdimage.ubuntu.com/releases/26.04/release/ubuntu-26.04.1-preinstalled-desktop-arm64+raspi.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "8216f54cc1df2fcf7de37530a7edccdd200abd7dcfbc5d4f0407df7513544d6a",
+      "source": "https://cdimage.ubuntu.com/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-26.04.1-preinstalled-desktop-arm64+raspi.img.xz"
+    },
+    {
+     "label": "26.04.1 LTS · Server",
+     "url": "https://cdimage.ubuntu.com/releases/26.04/release/ubuntu-26.04.1-preinstalled-server-arm64+raspi.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "d59ef9c6e85b906995501f166d00726ab80b59be7b65cdeac0fa31b996053e13",
+      "source": "https://cdimage.ubuntu.com/releases/26.04/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-26.04.1-preinstalled-server-arm64+raspi.img.xz"
+    },
+    {
+     "label": "26.10 · Desktop",
+     "url": "https://cdimage.ubuntu.com/releases/26.10/release/ubuntu-26.10-preinstalled-desktop-arm64+raspi.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "629a6ba762d16e93f9ffe9becd9f8532c3811b7740e9101a0dd677a7129328ea",
+      "source": "https://cdimage.ubuntu.com/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-26.10-preinstalled-desktop-arm64+raspi.img.xz"
+    },
+    {
+     "label": "26.10 · Server",
+     "url": "https://cdimage.ubuntu.com/releases/26.10/release/ubuntu-26.10-preinstalled-server-arm64+raspi.img.xz",
+     "arch": "arm64",
+     "size": null,
+     "kind": "img",
+     "checksum": {
+      "algo": "sha256",
+      "value": "52b6f58ce110bae34813729ddb54fe76333a1aa07ff5b032f47e41b7984c4b34",
+      "source": "https://cdimage.ubuntu.com/releases/26.10/release/SHA256SUMS"
+     },
+     "mirrors": [],
+     "file": "ubuntu-26.10-preinstalled-server-arm64+raspi.img.xz"
+    }
+   ],
+   "note": null,
+   "source": "releases.ubuntu.com (series) + cdimage.ubuntu.com",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 2472,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "volumio",
+   "name": "Volumio",
+   "group": "Raspberry Pi",
+   "parent": null,
+   "description": "Audiophile music player OS.",
+   "homepage": "https://volumio.com/en/get-started/",
+   "target_arch": "arm64",
+   "checked_at": "2026-12-01T01:43:34Z",
+   "status": "ok",
+   "version": "4.258",
+   "released": "2026-11-20",
+   "downloads": [
+    {
+     "label": "Volumio",
+     "url": "https://updates2.volumio.org/pi/volumio/4.258/Volumio-4.258-2026-11-20-pi.zip",
+     "arch": "armhf",
+     "size": 769809781,
+     "kind": "archive",
+     "checksum": null,
+     "mirrors": [],
+     "file": "Volumio-4.258-2026-11-20-pi.zip"
+    },
+    {
+     "label": "Volumio 3",
+     "url": "https://updates.volumio.org/pi/volumio/3.912/Volumio-3.912-2026-02-27-pi.zip",
+     "arch": "armhf",
+     "size": 603025847,
+     "kind": "archive",
+     "checksum": null,
+     "mirrors": [],
+     "file": "Volumio-3.912-2026-02-27-pi.zip"
+    }
+   ],
+   "note": "No 64-bit image in Raspberry Pi Imager; showing what is listed.",
+   "source": "https://downloads.raspberrypi.com/os_list_imagingutility_v4.json",
+   "error": null,
+   "diagnostics": [
+    "checksums: no listing for https://updates2.volumio.org/pi/volumio/4.258/ (HTTP 403 Forbidden for https://updates2.volumio.org/pi/volumio/4.258/)",
+    "checksums: no listing for https://updates.volumio.org/pi/volumio/3.912/ (HTTP 403 Forbidden for https://updates.volumio.org/pi/volumio/3.912/)"
+   ],
+   "duration_ms": 765,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "systemrescue",
+   "name": "SystemRescue",
+   "group": "Tools",
+   "parent": null,
+   "description": "Live rescue system for repairing disks and systems.",
+   "homepage": "https://www.system-rescue.org/Download/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:35Z",
+   "status": "ok",
+   "version": "13.03",
+   "released": "2026-11-07",
+   "downloads": [
+    {
+     "label": "systemrescue-13.03-amd64.iso",
+     "url": "https://sourceforge.net/projects/systemrescuecd/files/sysresccd-x86/13.03/systemrescue-13.03-amd64.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "systemrescue-13.03-amd64.iso"
+    }
+   ],
+   "note": null,
+   "source": "sourceforge.net/projects/systemrescuecd",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 172,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "clonezilla",
+   "name": "Clonezilla",
+   "group": "Tools",
+   "parent": null,
+   "description": "Disk imaging and cloning live system.",
+   "homepage": "https://clonezilla.org/downloads.php",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:35Z",
+   "status": "ok",
+   "version": "3.3.5-3",
+   "released": "2026-11-26",
+   "downloads": [
+    {
+     "label": "Live ISO",
+     "url": "https://sourceforge.net/projects/clonezilla/files/clonezilla_live_stable/3.3.5-3/clonezilla-live-3.3.5-3-amd64.iso/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "clonezilla-live-3.3.5-3-amd64.iso"
+    },
+    {
+     "label": "Live ZIP (for USB)",
+     "url": "https://sourceforge.net/projects/clonezilla/files/clonezilla_live_stable/3.3.5-3/clonezilla-live-3.3.5-3-amd64.zip/download",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "archive",
+     "checksum": null,
+     "mirrors": [],
+     "file": "clonezilla-live-3.3.5-3-amd64.zip"
+    }
+   ],
+   "note": null,
+   "source": "sourceforge.net/projects/clonezilla",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 236,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "memtest86plus",
+   "name": "Memtest86+",
+   "group": "Tools",
+   "parent": null,
+   "description": "Bootable memory (RAM) tester.",
+   "homepage": "https://memtest.org/",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:35Z",
+   "status": "ok",
+   "version": "9.00",
+   "released": "2026-10-15",
+   "downloads": [
+    {
+     "label": "GRUB-bootable ISO (64-bit)",
+     "url": "https://memtest.org/download/v9.00/mt86plus_9.00_x86_64.grub.iso.zip",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "mt86plus_9.00_x86_64.grub.iso.zip"
+    },
+    {
+     "label": "Bootable ISO (64-bit)",
+     "url": "https://memtest.org/download/v9.00/mt86plus_9.00_x86_64.iso.zip",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "iso",
+     "checksum": null,
+     "mirrors": [],
+     "file": "mt86plus_9.00_x86_64.iso.zip"
+    },
+    {
+     "label": "Binaries (EFI/BIOS, 64-bit)",
+     "url": "https://memtest.org/download/v9.00/mt86plus_9.00.binaries.zip",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "archive",
+     "checksum": null,
+     "mirrors": [],
+     "file": "mt86plus_9.00.binaries.zip"
+    },
+    {
+     "label": "mt86plus_9.00.src.zip",
+     "url": "https://memtest.org/download/v9.00/mt86plus_9.00.src.zip",
+     "arch": "x86_64",
+     "size": null,
+     "kind": "archive",
+     "checksum": null,
+     "mirrors": [],
+     "file": "mt86plus_9.00.src.zip"
+    }
+   ],
+   "note": null,
+   "source": "github.com/memtest86plus/memtest86plus + memtest.org",
+   "error": null,
+   "diagnostics": [
+    "checksums: no listing for https://memtest.org/download/v9.00/ (HTTP 403 Forbidden for https://memtest.org/download/v9.00/)"
+   ],
+   "duration_ms": 811,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "rufus",
+   "name": "Rufus",
+   "group": "Tools",
+   "parent": null,
+   "description": "Windows utility for creating bootable USB drives.",
+   "homepage": "https://rufus.ie/en/#download",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:35Z",
+   "status": "ok",
+   "version": "4.16",
+   "released": "2026-11-17",
+   "downloads": [
+    {
+     "label": "Standard",
+     "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe",
+     "arch": "x86_64",
+     "size": 1985016,
+     "kind": "installer",
+     "checksum": {
+      "algo": "sha256",
+      "value": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "rufus-4.16.exe"
+    },
+    {
+     "label": "Portable",
+     "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe",
+     "arch": "x86_64",
+     "size": 1985016,
+     "kind": "installer",
+     "checksum": {
+      "algo": "sha256",
+      "value": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "rufus-4.16p.exe"
+    }
+   ],
+   "note": "Windows tool.",
+   "source": "github.com/pbatard/rufus",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 163,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  },
+  {
+   "id": "ventoy",
+   "name": "Ventoy",
+   "group": "Tools",
+   "parent": null,
+   "description": "Boot many ISO files from one USB drive.",
+   "homepage": "https://www.ventoy.net/en/download.html",
+   "target_arch": "x86_64",
+   "checked_at": "2026-12-01T01:43:35Z",
+   "status": "ok",
+   "version": "1.1.18",
+   "released": "2026-10-09",
+   "downloads": [
+    {
+     "label": "Linux",
+     "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.18/ventoy-1.1.18-linux.tar.gz",
+     "arch": "x86_64",
+     "size": 20320548,
+     "kind": "archive",
+     "checksum": {
+      "algo": "sha256",
+      "value": "d86ff9de63d94c8b8f1f6b14d23c55af4b88e8207bf2893890892a6a97b1ad54",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "ventoy-1.1.18-linux.tar.gz"
+    },
+    {
+     "label": "LiveCD",
+     "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.18/ventoy-1.1.18-livecd.iso",
+     "arch": "x86_64",
+     "size": 195989504,
+     "kind": "iso",
+     "checksum": {
+      "algo": "sha256",
+      "value": "ee3917bd5a9973c0b2f8f3ef85048bf68ae089ec88f5561ad78b6ad308b51ab5",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "ventoy-1.1.18-livecd.iso"
+    },
+    {
+     "label": "Windows",
+     "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.18/ventoy-1.1.18-windows.zip",
+     "arch": "x86_64",
+     "size": 16680699,
+     "kind": "archive",
+     "checksum": {
+      "algo": "sha256",
+      "value": "082c478e8c432e1ac653899fcf50e3a4077a2851bc6112b5ddd30545962164a9",
+      "source": "GitHub release digest"
+     },
+     "mirrors": [],
+     "file": "ventoy-1.1.18-windows.zip"
+    }
+   ],
+   "note": null,
+   "source": "github.com/ventoy/Ventoy",
+   "error": null,
+   "diagnostics": null,
+   "duration_ms": 135,
+   "fail_streak": 0,
+   "failing_since": null,
+   "degraded_from": null,
+   "degraded_since": null,
+   "best_status": "ok",
+   "previous_version": null,
+   "changed_at": null,
+   "stale": false
+  }
+ ]
+}

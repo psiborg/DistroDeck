@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#161b22"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#2a323d" stroke-width="2"/>
+  <!-- optical disc -->
+  <circle cx="30" cy="34" r="19" fill="#0d1014" stroke="#f2a541" stroke-width="3"/>
+  <circle cx="30" cy="34" r="11" fill="none" stroke="#f2a54155" stroke-width="2"/>
+  <circle cx="30" cy="34" r="4" fill="#f2a541"/>
+  <!-- status LEDs -->
+  <circle cx="52" cy="12" r="4" fill="#4ade80"/>
+  <circle cx="52" cy="24" r="4" fill="#facc15"/>
+  <circle cx="52" cy="36" r="4" fill="#f87171" opacity=".35"/>
+</svg>

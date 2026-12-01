@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DistroDeck · Linux ISO dashboard</title>
+  <meta name="description" content="Latest versions and ISO/IMG downloads for the Linux distros I follow.">
+  <meta name="theme-color" content="#0d1014">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="brand" type="button" title="About DistroDeck" aria-haspopup="dialog">
+      <img src="icons/icon.svg" alt="" width="34" height="34">
+      <span class="brand-text">
+        <span class="h1" role="heading" aria-level="1">Distro<span>Deck</span></span>
+        <span class="sub">Linux image monitor · x86-64 / Raspberry Pi arm64</span>
+      </span>
+    </button>
+
+    <div class="meters" id="meters" aria-live="polite">
+      <button class="meter" data-status="ok" title="Version and direct download found"><i class="led ok"></i><b>0</b><span>OK</span></button>
+      <button class="meter" data-status="partial" title="Version or links only"><i class="led partial"></i><b>0</b><span>Partial</span></button>
+      <button class="meter" data-status="manual" title="No direct image; use the download page"><i class="led manual"></i><b>0</b><span>Manual</span></button>
+      <button class="meter" data-status="error" title="Last check failed"><i class="led error"></i><b>0</b><span>Error</span></button>
+    </div>
+
+    <div class="run">
+      <div class="stamp"><span>Last check</span><time id="generated">—</time></div>
+      <button id="refresh" class="btn primary" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+        <span>Check now</span>
+      </button>
+      <div class="progress" id="progress" hidden><div class="bar"><i></i></div><small></small></div>
+      <div class="menu-wrap">
+        <button id="menuBtn" class="icon menu-btn" type="button" aria-label="Menu" aria-haspopup="menu"
+                aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="menu" id="menu" role="menu" aria-labelledby="menuBtn" hidden>
+          <button id="menu-about" role="menuitem" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            About DistroDeck
+          </button>
+          <a id="menu-github" role="menuitem" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            View on GitHub ↗
+          </a>
+          <a id="menu-issues" role="menuitem" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            Report an issue ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="about" id="about" aria-labelledby="about-title">
+    <div class="about-panel">
+      <button class="icon about-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="about-head">
+        <img src="icons/icon.svg" alt="DistroDeck logo" width="72" height="72">
+        <div>
+          <h2 id="about-title">Distro<span>Deck</span></h2>
+          <span class="about-version" id="about-version"></span>
+        </div>
+      </div>
+      <p class="about-desc" id="about-desc"></p>
+      <dl class="about-facts" id="about-facts"></dl>
+      <dl class="about-links">
+        <dt>Source</dt><dd><a id="about-repo" target="_blank" rel="noopener"></a></dd>
+        <dt>License</dt><dd><a id="about-license" target="_blank" rel="noopener"></a></dd>
+      </dl>
+      <p class="about-copy" id="about-copy"></p>
+    </div>
+  </dialog>
+
+  <nav class="toolbar" aria-label="Filters">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search distro, desktop, version…  ( / )" autocomplete="off">
+    </label>
+    <div class="groups" id="groups" role="tablist"></div>
+    <div class="selects">
+      <select id="show" aria-label="Show">
+        <option value="all">All entries</option>
+        <option value="new">New since my last visit</option>
+        <option value="changed">Changed in last 30 days</option>
+        <option value="attention">Needs attention (failing, downgraded, manual)</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="list">Grouped (default)</option>
+        <option value="name">Name A–Z</option>
+        <option value="released">Newest release</option>
+        <option value="changed">Recently changed</option>
+      </select>
+      <button id="markSeen" class="btn ghost" title="Clear the NEW markers">Mark all seen</button>
+    </div>
+  </nav>
+
+  <main id="board" class="board" aria-busy="true">
+    <div class="empty" id="empty" hidden></div>
+  </main>
+
+  <footer class="foot">
+    <span id="mode">—</span>
+    <span>Checks run by the Python backend (<code>backend/</code>). Hashes and signatures live on each project's site; verify before you flash.</span>
+  </footer>
+
+  <template id="tpl-card">
+    <article class="card">
+      <header>
+        <i class="led"></i>
+        <div class="title">
+          <h3></h3>
+          <p class="desc" hidden></p>
+          <small class="parent" hidden></small>
+        </div>
+        <span class="badge new" hidden>NEW</span>
+        <button class="icon recheck" title="Re-check this entry" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+        </button>
+      </header>
+      <p class="health" hidden></p>
+      <div class="readout">
+        <span class="ver"></span>
+        <span class="changed" hidden></span>
+      </div>
+      <dl class="meta"></dl>
+      <ul class="dls"></ul>
+      <button class="more" hidden></button>
+      <p class="note" hidden></p>
+      <details class="err" hidden><summary></summary><pre></pre></details>
+      <footer>
+        <a class="home" target="_blank" rel="noopener">Project page ↗</a>
+        <span class="src"></span>
+      </footer>
+    </article>
+  </template>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
