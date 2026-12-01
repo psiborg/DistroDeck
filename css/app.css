@@ -213,10 +213,12 @@ select {
   padding: 7px 0; border-bottom: 1px solid #ffffff08;
 }
 .dls .lbl { min-width: 0; }
-.dls .lbl a { display: block; color: var(--text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dls .lbl a { display: block; color: var(--text); font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .dls .lbl a:hover { color: var(--accent-2); }
-.dls .lbl small { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--faint); font: 10px/1.6 var(--mono); }
-.dls .lbl small .fn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dls .lbl small { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; margin-top: 2px;
+                  color: var(--faint); font: 10px/1.5 var(--mono); }
+/* file names have no spaces: let them break anywhere rather than hide the version/date at the end */
+.dls .lbl small .fn { min-width: 0; word-break: break-all; }
 .mirrors-toggle {
   flex: none; padding: 0; border: 0; background: none; color: var(--accent-2);
   font: 10px/1.6 var(--mono); white-space: nowrap;
@@ -246,6 +248,7 @@ select {
 .chip.x86_64 { color: var(--x86); border-color: #a78bfa55; }
 .chip.arm64 { color: var(--arm); border-color: #34d39955; }
 .chip.armhf { color: var(--partial); border-color: #facc1555; }
+.chip.x86 { color: #fb923c; border-color: #fb923c55; }   /* 32-bit x86 */
 .size { font: 11px var(--mono); color: var(--dim); min-width: 52px; text-align: right; }
 .copy { width: 26px; height: 26px; }
 .more { align-self: flex-start; padding: 2px 0; border: 0; background: none; color: var(--accent-2); font: 12px var(--mono); }

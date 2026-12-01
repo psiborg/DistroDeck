@@ -49,6 +49,7 @@ def save(fixture_dir: Path, entry: dict, recorder: net.Recorder) -> Path:
         "recorded_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "responses": responses,
         "exists": recorder.exists,
+        "redirects": recorder.redirects,
         "expected": snapshot(entry),
     }
     p = path_for(fixture_dir, entry["id"])
@@ -92,11 +93,13 @@ def replay(source, fixture: dict) -> dict:
     original = net._download
     net._download = recorded
     net.REPLAY_EXISTS = {u: tuple(v) for u, v in fixture.get("exists", {}).items()}
+    net.REPLAY_REDIRECTS = {u: tuple(v) for u, v in fixture.get("redirects", {}).items()}
     try:
         return runner.check_one(source)
     finally:
         net._download = original
         net.REPLAY_EXISTS = None
+        net.REPLAY_REDIRECTS = None
         net.clear_cache()
         model.reset_imager_cache()
 

@@ -16,6 +16,13 @@ the fetching and writes `data/distros.json`. The frontend only reads that file.
 
 Requires Python 3.9+ and nothing else (standard library only).
 
+Optional: `pip install -r requirements-optional.txt` (`truststore`, `certifi`).
+A few sites (Whonix and Kicksecure, for example) send an incomplete TLS
+certificate chain. Browsers cope with that, but plain Python reports
+`CERTIFICATE_VERIFY_FAILED`. With `truststore` installed, the backend verifies
+through your operating system's certificate store instead, which on Windows and
+macOS fills in the missing certificate. Verification is never turned off.
+
 Quick start on port 5003. The scripts open the dashboard in your default browser, and extra arguments pass through to the server:
 
 ```bash
@@ -59,7 +66,7 @@ most stable source a project offers:
 | Mirror directory listings | Debian, Kali, Mint, Parrot, OSGeoLive, AlmaLinux, Qubes, Garuda, CachyOS, EndeavourOS, Redox, Ubuntu (+ all official flavours, Studio, RPi), Proxmox VE, Rocky, CentOS Stream, OPNsense, openSUSE, Haiku |
 | GitHub releases / tags | Home Assistant OS, Memtest86+ (version), Ventoy, Rufus, Bazzite (version), Vanilla OS, Ubuntu Touch installer, DietPi (version), motionEyeOS, Omarchy/Omakub, Pi-Apps, PiKISS |
 | SourceForge RSS | MX Linux, Q4OS, SystemRescue, Clonezilla, CachyOS, Garuda, Mainstream, Wubuntu |
-| Page scraping (fallback) | NixOS (+ per-ISO .sha256), Memtest86+, blendOS, Mainstream, Commodore OS, elementary, Kicksecure, PureOS, TrueNAS, UbuntuDDE, Wubuntu, FydeOS, Max2Play, TwisterOS, … |
+| Page scraping (fallback) | NixOS (+ per-ISO .sha256), Memtest86+, blendOS, Mainstream, Commodore OS, elementary, Kicksecure, PureOS, TrueNAS, UbuntuDDE, Wubuntu, FydeOS, … |
 
 Status LEDs:
 
@@ -129,9 +136,9 @@ generated from `SOURCES` in `backend/distrodeck/sources.py`. After adding a
 distro, refresh it with `python backend/fetch_distros.py --catalog`.
 
 <!-- catalog:start -->
-77 entries.
+91 entries.
 
-### Arch-based (9 · x86-64)
+### Arch-based (10 · x86-64)
 
 | Name | Description | id |
 |---|---|---|
@@ -144,8 +151,9 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [Manjaro](https://manjaro.org/products/download/x86) | User-friendly Arch-based distro with tested, staged updates. | `manjaro` |
 | [Omarchy](https://omarchy.org/) | Opinionated Arch + Hyprland setup by DHH. | `omarchy` |
 | [Omakub](https://omakub.org/) | Opinionated developer setup script for Ubuntu by DHH. | `omakub` |
+| [BlackArch](https://blackarch.org/downloads.html) | Arch-based penetration testing distro with thousands of tools. | `blackarch` |
 
-### Debian-based (29 · x86-64)
+### Debian-based (32 · x86-64)
 
 | Name | Description | id |
 |---|---|---|
@@ -178,6 +186,9 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [Wubuntu](https://wubuntu.org/download/) | Ubuntu-based distro styled to look like Windows. | `wubuntu` |
 | [Ubuntu Touch](https://devices.ubuntu-touch.io/) | Community mobile Ubuntu for phones and tablets. | `ubuntu-touch` |
 | [Vanilla OS](https://vanillaos.org/) | Immutable, Debian-based GNOME desktop. | `vanilla-os` |
+| [Zorin OS](https://zorin.com/os/download/) | Polished Ubuntu-based desktop for Windows and macOS switchers. | `zorin` |
+| [OpenMediaVault](https://www.openmediavault.org/download.html) | Debian-based network-attached storage (NAS) system. | `openmediavault` |
+| [Whonix](https://www.whonix.org/wiki/Download) | Tor-isolated desktop delivered as a pair of virtual machines. | `whonix` |
 
 ### Fedora-based (8 · x86-64)
 
@@ -201,7 +212,7 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [NetBSD](https://www.netbsd.org/releases/) | Highly portable Unix-like OS that runs on many platforms (not Linux). | `netbsd` |
 | [OPNsense](https://opnsense.org/download/) | FreeBSD-based firewall and router platform (not Linux). | `opnsense` |
 
-### Other (7 · x86-64)
+### Other (14 · x86-64)
 
 | Name | Description | id |
 |---|---|---|
@@ -212,8 +223,15 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [openSUSE](https://www.opensuse.org/) | Tumbleweed (rolling) and Leap (stable) from SUSE's community. | `opensuse` |
 | [MINIX 3](https://www.minix3.org/) | Microkernel Unix-like OS for reliability research (not Linux). | `minix3` |
 | [Redox OS](https://www.redox-os.org/) | Unix-like microkernel OS written in Rust (not Linux). | `redox` |
+| [Slackware](http://www.slackware.com/getslack/) | The oldest surviving Linux distribution; simple and Unix-like. | `slackware` |
+| [Gentoo](https://www.gentoo.org/downloads/) | Source-based distro built and tuned with the Portage package manager. | `gentoo` |
+| [Puppy Linux](https://puppylinux-woof-ce.github.io/) | Tiny distro that runs entirely from RAM on old or modest PCs. | `puppy` |
+| [OpenIndiana](https://www.openindiana.org/downloads/) | Community continuation of OpenSolaris on the illumos kernel (not Linux). | `openindiana` |
+| [ReactOS](https://reactos.org/download/) | Open-source OS aiming for Windows app and driver compatibility (not Linux). | `reactos` |
+| [FreeDOS](https://www.freedos.org/download/) | Free DOS-compatible OS for legacy software, games and BIOS updates. | `freedos` |
+| [ChromeOS Flex](https://chromeenterprise.google/os/chromeosflex/) | Google's ChromeOS for ordinary PCs and Macs. | `chromeos-flex` |
 
-### Raspberry Pi (15 · arm64)
+### Raspberry Pi (16 · arm64)
 
 | Name | Description | id |
 |---|---|---|
@@ -222,6 +240,8 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [PiKISS](https://github.com/jmcerrejon/PiKISS) | Scripts that simplify installing software on a Pi. *(add-on for Raspberry Pi OS)* | `pikiss` |
 | [DietPi](https://dietpi.com/#download) | Lightweight, optimized Debian for single-board computers. | `dietpi` |
 | [Home Assistant OS](https://www.home-assistant.io/installation/) | Home automation appliance OS for Pi and PC. | `home-assistant` |
+| [LibreELEC](https://libreelec.tv/downloads/) | Just-enough OS for the Kodi media centre. | `libreelec` |
+| [Batocera](https://batocera.org/download) | Plug-and-play retro gaming OS for Pi and PC. | `batocera` |
 | [FydeOS](https://fydeos.io/download/sbc/) | ChromiumOS-based OS with Android app support. | `fydeos` |
 | [Lakka](https://www.lakka.tv/get/) | Turns a Pi into a retro console with RetroArch. | `lakka` |
 | [Max2Play](https://www.max2play.com/en/) | Pi image for audio streaming and media playback. | `max2play` |
@@ -229,17 +249,18 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [OctoPi (OctoPrint)](https://octoprint.org/download/) | Pi image that runs OctoPrint to control 3D printers. | `octopi` |
 | [Recalbox](https://www.recalbox.com/download/stable/rpi/) | Retro-gaming OS with a console-style interface. | `recalbox` |
 | [RetroPie](https://retropie.org.uk/) | Retro-gaming setup built on EmulationStation and RetroArch. | `retropie` |
-| [TwisterOS](https://twisteros.com/downloads/) | Pi OS remix with Windows- and macOS-style themes. | `twisteros` |
 | [Ubuntu for Raspberry Pi](https://ubuntu.com/download/raspberry-pi) | Ubuntu Desktop and Server images for Raspberry Pi. | `ubuntu-rpi` |
 | [Volumio](https://volumio.com/en/get-started/) | Audiophile music player OS. | `volumio` |
 
-### Tools (5 · x86-64)
+### Tools (7 · x86-64)
 
 | Name | Description | id |
 |---|---|---|
 | [SystemRescue](https://www.system-rescue.org/Download/) | Live rescue system for repairing disks and systems. | `systemrescue` |
 | [Clonezilla](https://clonezilla.org/downloads.php) | Disk imaging and cloning live system. | `clonezilla` |
 | [Memtest86+](https://memtest.org/) | Bootable memory (RAM) tester. | `memtest86plus` |
+| [GParted Live](https://gparted.org/download.php) | Live system for resizing and managing disk partitions. | `gparted` |
+| [Rescuezilla](https://rescuezilla.com/download) | Point-and-click disk imaging and recovery (Clonezilla-compatible). | `rescuezilla` |
 | [Rufus](https://rufus.ie/en/#download) | Windows utility for creating bootable USB drives. | `rufus` |
 | [Ventoy](https://www.ventoy.net/en/download.html) | Boot many ISO files from one USB drive. | `ventoy` |
 <!-- catalog:end -->

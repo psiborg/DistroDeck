@@ -19,7 +19,7 @@ from typing import Callable
 from .checksums import checksum, from_digest, parse_checksums
 from .model import (ARM64, FILE_EXT_PI, X86_64, Download, Result, filename,
                     first_of, imager_pick, manual, page_scan, pretty)
-from .net import (FetchError, dir_files, file_exists, get, get_json, gh_assets, gh_latest_commit,
+from .net import (FetchError, dir_files, file_exists, get, get_json, page_links, resolve, gh_assets, gh_latest_commit,
                   gh_latest_tag, gh_release, highest, latest_dir, listing,
                   parse_sf_rss, parse_simple_yaml_list, sf_best_release,
                   sf_feed_urls, sf_files, vkey)
@@ -265,6 +265,25 @@ def omakub():
                   source="github.com/basecamp/omakub")
 
 
+_BLACKARCH_MEDIA = {"full": "Full (all tools)", "slim": "Slim (Xfce, common tools)", "netinst": "Net installer"}
+
+
+def blackarch():
+    """Download page lists each ISO on several mirrors; the newest dated set wins
+    (mirror grouping in postprocess folds the copies together)."""
+    r = page_scan("https://blackarch.org/downloads.html", ext=r"\.iso$", include=r"x86_64")
+    dated = [(d, m.group(1)) for d in r.downloads if (m := re.search(r"(\d{4}\.\d{2}\.\d{2})", filename(d.url)))]
+    if not dated:
+        raise FetchError("No dated BlackArch x86_64 ISOs on the download page")
+    newest = max(v for _d, v in dated)
+    r.downloads = [d for d, v in dated if v == newest]
+    for d in r.downloads:
+        m = re.search(r"blackarch-linux-(\w+)-", filename(d.url))
+        d.label = _BLACKARCH_MEDIA.get(m.group(1), m.group(1).title()) if m else filename(d.url)
+    r.version, r.released = newest, newest.replace(".", "-")
+    return r
+
+
 # =========================================================================== Debian-based
 
 def debian():
@@ -322,12 +341,6 @@ def kali():
         for _n, u, m in sorted(group, key=lambda f: ["installer", "installer-netinst", "live"].index(f[2].group(3))):
             r.add(Download(f"{prefix}{labels[m.group(3)]}{suffix}", u))
     return r
-
-
-def kicksecure():
-    return first_of(lambda: page_scan("https://www.kicksecure.com/wiki/Download",
-                                      version_re=r"Kicksecure[^0-9]{0,20}(\d+(?:\.\d+){2,})"),
-                    lambda: manual("https://www.kicksecure.com/wiki/Download", "Download page link only."))
 
 
 def linux_mint():
@@ -610,6 +623,100 @@ def vanilla_os():
             r.add(Download("GNOME", a["browser_download_url"], size=a.get("size"), checksum=_gh_sum(a)))
         return r
     return first_of(gh, lambda: page_scan("https://vanillaos.org/"))
+
+
+ZORIN_MIRROR = "https://mirrors.edge.kernel.org/zorinos-isos/"
+_ZORIN_EDITIONS = {"Core": "Core (Zorin desktop)", "Lite": "Lite (for older PCs)",
+                   "Education": "Education", "Education-Lite": "Education Lite"}
+
+
+def zorin():
+    """Free editions only; Zorin OS Pro is paid and not on public mirrors."""
+    def mirror():
+        majors = sorted([n for n, _u, d in listing(ZORIN_MIRROR) if d and re.fullmatch(r"\d+", n)], key=vkey, reverse=True)
+        rx = r"^Zorin-OS-([\d.]+)-(Core|Lite|Education|Education-Lite)-64-bit(?:-r(\d+))?\.iso$"
+        for major in majors[:2]:
+            try:
+                files = dir_files(f"{ZORIN_MIRROR}{major}/", rx)
+            except FetchError:
+                continue
+            if not files:
+                continue
+            best = {}
+            for n, u, m in files:  # newest version (and respin) per edition
+                key = vkey(f"{m.group(1)}-{m.group(3) or 0}")
+                if m.group(2) not in best or key > best[m.group(2)][0]:
+                    best[m.group(2)] = (key, m.group(1), u)
+            r = Result(highest([b[1] for b in best.values()]), source="mirrors.edge.kernel.org/zorinos-isos")
+            for ed in _ZORIN_EDITIONS:
+                if ed in best:
+                    r.add(Download(_ZORIN_EDITIONS[ed], best[ed][2]))
+            return r
+        raise FetchError(f"No Zorin OS ISOs on {ZORIN_MIRROR}")
+    return first_of(mirror, lambda: page_scan("https://zorin.com/os/download/"))
+
+
+def openmediavault():
+    rx = re.compile(r"^openmediavault_([\d.]+)-amd64\.iso$")
+    files = [f for f in sf_files("openmediavault", "/iso") if rx.search(f["name"])]
+    if not files:
+        raise FetchError("No openmediavault amd64 ISOs in SourceForge feed")
+    f = max(files, key=lambda f: vkey(rx.search(f["name"]).group(1)))
+    return Result(rx.search(f["name"]).group(1), f["date"], [Download("Installer ISO", f["url"])],
+                  note="Can also be installed on top of an existing Debian system.",
+                  source="sourceforge.net/projects/openmediavault")
+
+
+def _vm_family(product: str, bases: tuple[str, ...], wiki: str, note: str):
+    """Whonix and Kicksecure share tooling and download layout:
+    <base>ova/<ver>/<Product>-<Desktop>-<ver>.Intel_AMD64.ova (+ libvirt/, iso/).
+    Try each download host's listing, then the wiki page that links the files."""
+    rx_ova = rf"^{product}-(\w+)-[\d.]+\.Intel_AMD64\.ova$"
+    rx_kvm = rf"^{product}-(\w+)-[\d.]+\.Intel_AMD64\.qcow2\.libvirt\.xz$"
+    rx_iso = rf"^{product}-(\w+)-[\d.]+\.Intel_AMD64\.iso$"
+
+    def from_listing(base):
+        def run():
+            v, url = latest_dir(base + "ova/", r"\d+(?:\.\d+)+")
+            r = Result(v, source=base.split("//")[1].rstrip("/"), note=note)
+            for _n, u, m in dir_files(url, rx_ova):
+                r.add(Download(f"VirtualBox · {pretty(m.group(1))}", u))
+            for sub, rx, kind in (("libvirt/", rx_kvm, "KVM (libvirt)"), ("iso/", rx_iso, "ISO (bare metal)")):
+                try:
+                    _lv, lurl = latest_dir(base + sub, r"\d+(?:\.\d+)+")
+                    for _n, u, m in dir_files(lurl, rx):
+                        r.add(Download(f"{kind} · {pretty(m.group(1))}", u))
+                except FetchError:
+                    pass  # not every product ships every format
+            if not r.downloads:
+                raise FetchError(f"No {product} images in {url}")
+            return r
+        return run
+
+    def from_wiki():
+        r = page_scan(wiki, ext=r"\.(ova|iso|libvirt\.xz)$", arch=None, include=product)
+        for d in r.downloads:
+            d.arch = X86_64
+            m = re.match(rf"{product}-(\w+)-([\d.]+)\.Intel_AMD64\.(ova|iso|qcow2)", filename(d.url))
+            if m:
+                kind = {"ova": "VirtualBox", "iso": "ISO (bare metal)", "qcow2": "KVM (libvirt)"}[m.group(3)]
+                d.label, r.version = f"{kind} · {pretty(m.group(1))}", r.version or m.group(2)
+        r.note = note
+        return r
+
+    return first_of(*(from_listing(b) for b in bases), from_wiki)
+
+
+def whonix():
+    return _vm_family("Whonix", ("https://www.whonix.org/download/", "https://download.whonix.org/"),
+                      "https://www.whonix.org/wiki/VirtualBox",
+                      "Virtual machine images (Gateway + Workstation), not an installer ISO.")
+
+
+def kicksecure():
+    return _vm_family("Kicksecure", ("https://www.kicksecure.com/download/",),
+                      "https://www.kicksecure.com/wiki/VirtualBox",
+                      "VM images; an ISO for bare-metal installs is listed when published.")
 
 
 # =========================================================================== Fedora-based
@@ -967,6 +1074,226 @@ def nixos():
     return r
 
 
+SLACKWARE_ISO = ("https://mirrors.kernel.org/slackware/slackware-iso/", "https://slackware.uk/slackware/slackware-iso/")
+
+
+def slackware():
+    errors = []
+    for base in SLACKWARE_ISO:
+        try:
+            name, url = latest_dir(base, r"slackware64-\d+\.\d+-iso")
+            ver = re.search(r"(\d+\.\d+)", name).group(1)
+            files = dir_files(url, rf"^slackware64-{re.escape(ver)}-install-(dvd|mini)\.iso$")
+        except FetchError as e:
+            errors.append(str(e))
+            continue
+        if not files:
+            errors.append(f"No install ISOs in {url}")
+            continue
+        r = Result(ver, source=base.split("//")[1].split("/")[0], diagnostics=errors)
+        for n, u, m in sorted(files, key=lambda f: f[2].group(1) != "dvd"):
+            r.add(Download("Install DVD" if m.group(1) == "dvd" else "Mini installer (network)", u))
+        return r
+    raise FetchError(" | ".join(errors))
+
+
+GENTOO_AUTOBUILDS = "https://distfiles.gentoo.org/releases/amd64/autobuilds/"
+
+
+def gentoo():
+    """latest-iso.txt lists '<stamp>/<file>.iso <size>' for the current amd64 ISOs."""
+    r = Result(source="distfiles.gentoo.org latest-iso.txt")
+    stamps = []
+    for line in get(GENTOO_AUTOBUILDS + "latest-iso.txt").splitlines():
+        parts = line.split()
+        if not parts or line.startswith("#") or not parts[0].endswith(".iso"):
+            continue
+        path, name = parts[0], parts[0].rsplit("/", 1)[-1]
+        m = re.search(r"(\d{8})T\d{6}Z", path)
+        if m:
+            stamps.append(m.group(1))
+        label = ("LiveGUI (KDE Plasma)" if "livegui" in name else "Minimal installer" if "minimal" in name
+                 else "Admin CD" if "admincd" in name else name)
+        r.add(Download(label, GENTOO_AUTOBUILDS + path, size=int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else None))
+    if not r.downloads:
+        raise FetchError("latest-iso.txt lists no ISOs")
+    r.downloads.sort(key=lambda d: ["LiveGUI", "Minimal", "Admin"].index(d.label.split()[0])
+                     if d.label.split()[0] in ("LiveGUI", "Minimal", "Admin") else 9)
+    if stamps:
+        top = max(stamps)
+        r.version, r.released = f"{top[:4]}.{top[4:6]}.{top[6:]}", f"{top[:4]}-{top[4:6]}-{top[6:]}"
+    return r
+
+
+def puppy():
+    """Official 64-bit puplets are published on SourceForge (pb-gh-releases), one folder
+    per series (e.g. TrixiePup64Wayland_release). Newest ISO of each series."""
+    def sourceforge():
+        files = [f for f in sf_files("pb-gh-releases", "/")
+                 if f["name"].lower().endswith(".iso") and "64" in f["name"] and not re.search(r"(32|retro)", f["name"], re.I)]
+        r = Result(source="sourceforge.net/projects/pb-gh-releases", note=_sf_note(files) or
+                   "Puppy comes in several official 'puplets' built from different bases.")
+        seen = set()
+        for f in files:  # feed is newest first: first file per series wins
+            series = f["path"].strip("/").split("/")[0].removesuffix("_release")
+            if series in seen:
+                continue
+            seen.add(series)
+            m = re.search(r"(\d+(?:\.\d+)+)", f["name"])
+            r.add(Download(f"{series} {m.group(1)}" if m else series, f["url"]))
+            r.version = r.version or (m.group(1) if m else None)
+            r.released = max(r.released or "", f["date"] or "") or None
+        if not r.downloads:
+            raise FetchError("No 64-bit ISOs in sourceforge.net/projects/pb-gh-releases")
+        return r
+
+    def site():
+        r = page_scan("https://puppylinux-woof-ce.github.io/", ext=r"\.iso$", include=r"64", exclude=r"(_32|32bit|retro)")
+        for d in r.downloads:
+            m = re.match(r"(\w+?Pup64\w*?)[_-]?([\d.]+)", filename(d.url), re.I)
+            if m:
+                d.label = f"{m.group(1)} {m.group(2).rstrip('.')}"
+        return r
+
+    return first_of(sourceforge, site,
+                    lambda: page_scan("https://forum.puppylinux.com/puppy-linux-collection", ext=r"\.iso$", include=r"64"))
+
+
+OPENINDIANA_HIPSTER = "https://dl.openindiana.org/isos/hipster/"
+_OI_MEDIA = {"gui": "Live desktop (MATE)", "text": "Text installer", "minimal": "Minimal"}
+
+
+def openindiana():
+    """Hipster is OpenIndiana's rolling release; snapshots live in dated folders."""
+    def mirror():
+        dirs = sorted([n for n, _u, d in listing(OPENINDIANA_HIPSTER) if d and re.fullmatch(r"\d{4}\.?\d{2}(?:\.?\d{2})?", n)],
+                      key=vkey, reverse=True)
+        for d in dirs[:3]:
+            try:
+                files = dir_files(f"{OPENINDIANA_HIPSTER}{d}/", r"^OI-hipster-(gui|text|minimal)-(\d{8})\.(iso|usb)$")
+            except FetchError:
+                continue
+            if not files:
+                continue
+            stamp = max(f[2].group(2) for f in files)
+            r = Result(f"Hipster {stamp[:4]}.{stamp[4:6]}", f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}",
+                       source="dl.openindiana.org")
+            order = list(_OI_MEDIA)
+            for _n, u, m in sorted((f for f in files if f[2].group(2) == stamp),
+                                   key=lambda f: (order.index(f[2].group(1)), f[2].group(3) != "iso")):
+                media = "ISO" if m.group(3) == "iso" else "USB image"
+                r.add(Download(f"{_OI_MEDIA[m.group(1)]} · {media}", u, X86_64, kind="iso" if m.group(3) == "iso" else "img"))
+            return r
+        raise FetchError(f"No Hipster ISOs in {OPENINDIANA_HIPSTER} (checked {', '.join(dirs[:3]) or 'nothing'})")
+    return first_of(mirror, lambda: page_scan("https://www.openindiana.org/downloads/", ext=r"\.(iso|usb)$"))
+
+
+X86 = "x86"  # 32-bit x86 (i386/i686)
+
+
+def reactos():
+    """Releases are 32-bit x86 zipped ISOs: a Boot CD (installer) and a Live CD."""
+    rx = re.compile(r"^ReactOS-([\d.]+)-release.*-(iso|live)\.zip$", re.I)
+    labels = {"iso": "Boot CD (installer, zipped ISO)", "live": "Live CD (zipped ISO)"}
+
+    def sourceforge():
+        files = [f for f in sf_files("reactos", "/ReactOS") if rx.search(f["name"])]
+        if not files:
+            raise FetchError("No ReactOS release zips in SourceForge feed")
+        top = highest([rx.search(f["name"]).group(1) for f in files])
+        r = Result(top, source="sourceforge.net/projects/reactos", note="32-bit x86 release.")
+        for f in sorted((f for f in files if rx.search(f["name"]).group(1) == top), key=lambda f: rx.search(f["name"]).group(2)):
+            r.add(Download(labels[rx.search(f["name"]).group(2).lower()], f["url"], X86))
+            r.released = max(r.released or "", f["date"] or "") or None
+        return r
+
+    def github():
+        rel = gh_release("reactos/reactos")
+        r = Result(_gh_version(rel), _date(rel.get("published_at")), source="github.com/reactos/reactos",
+                   note="32-bit x86 release.")
+        for a in gh_assets(rel, rx.pattern):
+            r.add(Download(labels[rx.search(a["name"]).group(2).lower()], a["browser_download_url"], X86,
+                           a.get("size"), checksum=_gh_sum(a)))
+        return r
+
+    return first_of(sourceforge, github)
+
+
+FREEDOS_DIST = "https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/"
+_FREEDOS_MEDIA = {"LiveCD": "Live CD (zipped ISO)", "LegacyCD": "Legacy CD (zipped ISO)",
+                  "BonusCD": "Bonus CD (zipped ISO)", "FullUSB": "Full USB image (zipped)",
+                  "LiteUSB": "Lite USB image (zipped)", "FloppyEdition": "Floppy edition"}
+
+
+def freedos():
+    dirs = sorted([n for n, _u, d in listing(FREEDOS_DIST) if d and re.fullmatch(r"\d+\.\d+", n)], key=vkey, reverse=True)
+    for v in dirs[:2]:
+        try:
+            files = dir_files(f"{FREEDOS_DIST}{v}/", r"^FD\d+-?(\w+?)\.zip$")
+        except FetchError:
+            continue
+        files = [f for f in files if f[2].group(1) in _FREEDOS_MEDIA]
+        if not files:
+            continue
+        r = Result(v, source="ibiblio.org/pub/micro/pc-stuff/freedos",
+                   note="Runs on any x86 PC, including 16-bit and 32-bit machines.")
+        order = list(_FREEDOS_MEDIA)
+        for _n, u, m in sorted(files, key=lambda f: order.index(f[2].group(1))):
+            r.add(Download(_FREEDOS_MEDIA[m.group(1)], u, X86))
+        return r
+    raise FetchError(f"No FreeDOS release zips under {FREEDOS_DIST}")
+
+
+CHROMEOS_FLEX_RECOVERY = "https://dl.google.com/dl/edgedl/chromeos/recovery/cloudready_recovery2.json"
+
+
+CHROMEOS_FLEX_LATEST = "https://dl.google.com/chromeos-flex/images/latest.bin.zip"
+
+
+def _flex_milestones() -> dict[str, str]:
+    """Build number -> Chrome milestone, from the Recovery Utility catalogue (best effort)."""
+    try:
+        return {e["version"]: (e.get("chrome_version") or "").split(".")[0]
+                for e in get_json(CHROMEOS_FLEX_RECOVERY) if e.get("version")}
+    except (FetchError, TypeError, KeyError):
+        return {}
+
+
+def chromeos_flex():
+    """Google's official 'latest' link redirects to the current versioned image,
+    e.g. …/chromeos_16805.36.0_reven_recovery_stable-channel_RevenMPKeys-v11.bin.zip.
+    The redirect gives the build; the download stays on the stable 'latest' link."""
+    note = "Write with the Chromebook Recovery Utility, or unzip and write the .bin to a USB drive."
+
+    def latest_link():
+        final, size = resolve(CHROMEOS_FLEX_LATEST)
+        m = re.search(r"chromeos_(\d+\.\d+\.\d+)_reven", final)
+        if not m:
+            raise FetchError(f"{CHROMEOS_FLEX_LATEST} did not redirect to a versioned image (got {final})")
+        build = m.group(1)
+        milestone = _flex_milestones().get(build)
+        r = Result(f"{milestone} ({build})" if milestone else build, source="dl.google.com/chromeos-flex", note=note)
+        r.add(Download("Recovery image · latest stable (zipped .bin)", CHROMEOS_FLEX_LATEST, X86_64, size))
+        r.diagnostics.append(f"latest.bin.zip -> {filename(final)}")
+        return r
+
+    def catalogue():
+        entries = [e for e in get_json(CHROMEOS_FLEX_RECOVERY) if e.get("url")]
+        if not entries:
+            raise FetchError("No ChromeOS Flex images in the recovery catalogue")
+        e = max(entries, key=lambda x: vkey(x.get("version", "0")))
+        milestone = (e.get("chrome_version") or "").split(".")[0]
+        size = e.get("zipfilesize")
+        return Result(f"{milestone} ({e['version']})" if milestone else e.get("version"),
+                      source="dl.google.com recovery catalogue", note=note,
+                      downloads=[Download("Recovery image (zipped .bin)", e["url"], X86_64,
+                                          int(size) if str(size or "").isdigit() else None)])
+
+    return first_of(latest_link, catalogue,
+                    lambda: manual("https://chromeenterprise.google/os/chromeosflex/",
+                                   "Install with the Chromebook Recovery Utility."))
+
+
 def opensuse():
     r = Result(source="download.opensuse.org")
     vers = []
@@ -1080,10 +1407,34 @@ def dietpi():
     return r
 
 
+_FYDEOS_DEVICES = [("rpi5-fydeos", "Raspberry Pi 5 / 500 / 500+"), ("rpi4-fydeos", "Raspberry Pi 4 / 400")]
+_IMAGE_URL = re.compile(r"https?://[^\s\"'<>]+?\.(?:img|bin)(?:\.(?:xz|gz|zip|7z))?(?=[\s\"'<>]|$)", re.I)
+
+
 def fydeos():
-    return first_of(lambda: page_scan("https://fydeos.io/download/sbc/", ext=FILE_EXT_PI, arch=ARM64,
-                                      include=r"rpi|raspberry"),
-                    lambda: manual("https://fydeos.io/download/sbc/", "Download page link only."))
+    """Device pages carry the image link and its SHA-256. The link may sit in an <a>
+    or only in the page's embedded data, so look for both."""
+    r = Result(source="fydeos.io/download/device")
+    for slug, label in _FYDEOS_DEVICES:
+        url = f"https://fydeos.io/download/device/{slug}/"
+        try:
+            html = get(url)
+        except FetchError as e:
+            r.diagnostics.append(str(e))
+            continue
+        links = [h for h, _t in page_links(url) if _IMAGE_URL.fullmatch(h)] + _IMAGE_URL.findall(html)
+        if not links:
+            r.diagnostics.append(f"{url}: no image link found")
+            continue
+        u = links[0]
+        at = html.find(filename(u))
+        sha = re.search(r"\b([0-9a-fA-F]{64})\b", html[at:] if at >= 0 else html)
+        r.add(Download(label, u, ARM64, checksum=checksum("sha256", sha.group(1), url) if sha else None))
+        m = re.search(r"v(\d+(?:\.\d+)+)", filename(u)) or re.search(r"FydeOS\s+v?(\d+(?:\.\d+)+)", html)
+        r.version = r.version or (m.group(1) if m else None)
+    if not r.downloads:
+        raise FetchError("; ".join(r.diagnostics) or "No FydeOS Pi images found")
+    return r
 
 
 def lakka():
@@ -1105,8 +1456,22 @@ def lakka():
 
 
 def max2play():
-    return first_of(lambda: page_scan("https://www.max2play.com/en/getting-started/", ext=FILE_EXT_PI, arch=ARM64),
-                    lambda: manual("https://www.max2play.com/en/", "Download page link only."))
+    """Images live on SourceForge (max2play/Raspberry_Pi). Newest file sets the
+    release; other images in the same folder are variants of it."""
+    files = [f for f in sf_files("max2play", "/Raspberry_Pi")
+             if re.search(r"\.(zip|7z|img|img\.gz|img\.xz)$", f["name"], re.I)]
+    if not files:
+        raise FetchError("No images in sourceforge.net/projects/max2play/files/Raspberry_Pi")
+    newest = max(files, key=lambda f: f["date"] or "")
+    folder = newest["path"].rsplit("/", 1)[0]
+    r = Result(source="sourceforge.net/projects/max2play", note=_sf_note(files))
+    for f in (f for f in files if f["path"].rsplit("/", 1)[0] == folder):
+        arch = ARM64 if re.search(r"(aarch64|arm64|64bit|64-bit)", f["name"], re.I) else None
+        r.add(Download(f["name"], f["url"], arch))
+        r.released = max(r.released or "", f["date"] or "") or None
+    m = _SF_TOKEN.search(newest["name"]) or _SF_TOKEN.search(folder)
+    r.version = m.group(1) if m else r.released
+    return r
 
 
 def motioneyeos():
@@ -1135,6 +1500,55 @@ def home_assistant():
     return r
 
 
+LIBREELEC_RELEASES = "https://releases.libreelec.tv/"
+
+
+def libreelec():
+    def mirror():
+        rx = r"^LibreELEC-(RPi[345])\.aarch64-([\d.]+)\.img\.gz$"
+        files = dir_files(LIBREELEC_RELEASES, rx)
+        r = Result(source="releases.libreelec.tv")
+        for board in ("RPi5", "RPi4", "RPi3"):
+            mine = [f for f in files if f[2].group(1) == board and not re.search(r"(beta|[-.]rc\d|nightly)", f[0], re.I)]  # not "rc" alone: "aarch64" contains it
+            if mine:
+                n, u, m = max(mine, key=lambda f: vkey(f[2].group(2)))
+                r.add(Download(f"Raspberry Pi {board[-1]}", u, ARM64))
+                r.version = r.version or m.group(2)
+        if not r.downloads:
+            raise FetchError(f"No LibreELEC aarch64 Pi images in {LIBREELEC_RELEASES}")
+        return r
+    return first_of(lambda: imager_pick(r"LibreELEC"), mirror)
+
+
+BATOCERA_HOSTS = ("https://updates.batocera.org/", "https://mirrors.o2switch.fr/batocera/")
+_BATOCERA_BOARDS = [("bcm2712", "Raspberry Pi 5", ARM64), ("bcm2711", "Raspberry Pi 4", ARM64),
+                    ("x86_64", "PC (x86-64)", X86_64)]
+
+
+def batocera():
+    def mirror():
+        r = Result(source="batocera stable/last")
+        for board, label, arch in _BATOCERA_BOARDS:
+            for host in BATOCERA_HOSTS:
+                try:
+                    files = dir_files(f"{host}{board}/stable/last/",
+                                      rf"^batocera-{board}(?:-\w+?)?-(\d+)-(\d{{8}})\.img\.gz$")
+                except FetchError as e:
+                    r.diagnostics.append(str(e))
+                    continue
+                if files:
+                    n, u, m = max(files, key=lambda f: f[2].group(2))
+                    r.add(Download(label, u, arch))
+                    r.version = r.version or m.group(1)
+                    d = m.group(2)
+                    r.released = max(r.released or "", f"{d[:4]}-{d[4:6]}-{d[6:]}")
+                    break
+        if not r.downloads:
+            raise FetchError("; ".join(r.diagnostics[-3:]) or "No Batocera images found")
+        return r
+    return first_of(mirror, lambda: imager_pick(r"Batocera"))
+
+
 def octopi():
     return first_of(lambda: imager_pick(r"OctoPi"),
                     lambda: page_scan("https://octoprint.org/download/", ext=FILE_EXT_PI, arch=ARM64))
@@ -1158,11 +1572,6 @@ def _retropie_gh():
     for a in gh_assets(rel, r"\.img\.gz$"):
         r.add(Download(a["name"], a["browser_download_url"], "armhf", a.get("size"), checksum=_gh_sum(a)))
     return r
-
-
-def twisteros():
-    return first_of(lambda: page_scan("https://twisteros.com/downloads/", ext=FILE_EXT_PI, arch=ARM64),
-                    lambda: manual("https://twisteros.com/downloads/", "Download page link only."))
 
 
 def ubuntu_rpi():
@@ -1192,17 +1601,41 @@ def systemrescue():
                   note=_sf_note(files))
 
 
-def clonezilla():
-    files = [f for f in sf_files("clonezilla", "/clonezilla_live_stable")
-             if re.search(r"^clonezilla-live-[\d.]+-\d+-amd64\.(iso|zip)$", f["name"])]
+def sf_live(project: str, path: str, prefix: str) -> Result:
+    """Live-system projects on SourceForge (Clonezilla, GParted): newest
+    <prefix>-<ver>-<build>-amd64.iso / .zip in a stable channel."""
+    rx = re.compile(rf"^{re.escape(prefix)}-([\d.]+-\d+)-amd64\.(iso|zip)$")
+    files = [f for f in sf_files(project, path) if rx.search(f["name"])]
     if not files:
-        raise FetchError("No Clonezilla amd64 files in SourceForge feed")
-    ver = lambda f: re.search(r"live-([\d.]+-\d+)-amd64", f["name"]).group(1)  # noqa: E731
-    top = highest([ver(f) for f in files])
-    r = Result(top, source="sourceforge.net/projects/clonezilla", note=_sf_note(files))
-    for f in sorted((f for f in files if ver(f) == top), key=lambda f: not f["name"].endswith(".iso")):
+        raise FetchError(f"No {prefix} amd64 files in sourceforge.net/projects/{project}{path}")
+    top = highest([rx.search(f["name"]).group(1) for f in files])
+    r = Result(top, source=f"sourceforge.net/projects/{project}", note=_sf_note(files))
+    for f in sorted((f for f in files if rx.search(f["name"]).group(1) == top), key=lambda f: not f["name"].endswith(".iso")):
         r.add(Download("Live ISO" if f["name"].endswith(".iso") else "Live ZIP (for USB)", f["url"]))
         r.released = max(r.released or "", f["date"] or "") or None
+    return r
+
+
+def clonezilla():
+    return sf_live("clonezilla", "/clonezilla_live_stable", "clonezilla-live")
+
+
+def gparted():
+    return sf_live("gparted", "/gparted-live-stable", "gparted-live")
+
+
+def rescuezilla():
+    """One ISO per Ubuntu base; the newest base suits the newest hardware."""
+    rel = gh_release("rescuezilla/rescuezilla")
+    r = Result(_gh_version(rel), _date(rel.get("published_at")), source="github.com/rescuezilla/rescuezilla",
+               note="Each ISO is built on a different Ubuntu base; pick the newest for recent hardware.")
+    assets = gh_assets(rel, r"64bit.*\.iso$")
+    for a in reversed(assets):  # newest base tends to be listed last
+        m = re.search(r"64bit\.(\w+)\.iso$", a["name"])
+        label = f"64-bit · Ubuntu {m.group(1).title()} base" if m else a["name"]
+        r.add(Download(label, a["browser_download_url"], X86_64, a.get("size"), checksum=_gh_sum(a)))
+    if not r.downloads:
+        raise FetchError(f"No 64-bit ISOs in Rescuezilla release {r.version}")
     return r
 
 
@@ -1287,6 +1720,7 @@ SOURCES: list[Source] = [
     Source("manjaro", "Manjaro", A, "https://manjaro.org/products/download/x86", manjaro),
     Source("omarchy", "Omarchy", A, "https://omarchy.org/", omarchy),
     Source("omakub", "Omakub", A, "https://omakub.org/", omakub),
+    Source("blackarch", "BlackArch", A, "https://blackarch.org/downloads.html", blackarch),
 
     Source("debian", "Debian", D, "https://www.debian.org/CD/http-ftp/#stable", debian),
     Source("commodore-os", "Commodore OS", D, "https://www.commodoreos.net/CommodoreOS.aspx", commodore_os),
@@ -1317,6 +1751,9 @@ SOURCES: list[Source] = [
     Source("wubuntu", "Wubuntu", D, "https://wubuntu.org/download/", wubuntu),
     Source("ubuntu-touch", "Ubuntu Touch", D, "https://devices.ubuntu-touch.io/", ubuntu_touch),
     Source("vanilla-os", "Vanilla OS", D, "https://vanillaos.org/", vanilla_os),
+    Source("zorin", "Zorin OS", D, "https://zorin.com/os/download/", zorin),
+    Source("openmediavault", "OpenMediaVault", D, "https://www.openmediavault.org/download.html", openmediavault),
+    Source("whonix", "Whonix", D, "https://www.whonix.org/wiki/Download", whonix),
 
     Source("fedora", "Fedora", F, "https://fedoraproject.org/workstation/download", fedora),
     Source("fedora-kinoite", "Fedora Kinoite", F, "https://fedoraproject.org/atomic-desktops/kinoite/", fedora_kinoite),
@@ -1340,12 +1777,21 @@ SOURCES: list[Source] = [
     Source("opensuse", "openSUSE", O, "https://www.opensuse.org/", opensuse),
     Source("minix3", "MINIX 3", O, "https://www.minix3.org/", minix3),
     Source("redox", "Redox OS", O, "https://www.redox-os.org/", redox),
+    Source("slackware", "Slackware", O, "http://www.slackware.com/getslack/", slackware),
+    Source("gentoo", "Gentoo", O, "https://www.gentoo.org/downloads/", gentoo),
+    Source("puppy", "Puppy Linux", O, "https://puppylinux-woof-ce.github.io/", puppy),
+    Source("openindiana", "OpenIndiana", O, "https://www.openindiana.org/downloads/", openindiana),
+    Source("reactos", "ReactOS", O, "https://reactos.org/download/", reactos),
+    Source("freedos", "FreeDOS", O, "https://www.freedos.org/download/", freedos),
+    Source("chromeos-flex", "ChromeOS Flex", O, "https://chromeenterprise.google/os/chromeosflex/", chromeos_flex),
 
     Source("rpi-os", "Raspberry Pi OS", P, "https://www.raspberrypi.com/software/", rpi_os),
     Source("pi-apps", "Pi-Apps", P, "https://pi-apps.io/", pi_apps, parent="rpi-os"),
     Source("pikiss", "PiKISS", P, "https://github.com/jmcerrejon/PiKISS", pikiss, parent="rpi-os"),
     Source("dietpi", "DietPi", P, "https://dietpi.com/#download", dietpi),
     Source("home-assistant", "Home Assistant OS", P, "https://www.home-assistant.io/installation/", home_assistant),
+    Source("libreelec", "LibreELEC", P, "https://libreelec.tv/downloads/", libreelec),
+    Source("batocera", "Batocera", P, "https://batocera.org/download", batocera),
     Source("fydeos", "FydeOS", P, "https://fydeos.io/download/sbc/", fydeos),
     Source("lakka", "Lakka", P, "https://www.lakka.tv/get/", lakka),
     Source("max2play", "Max2Play", P, "https://www.max2play.com/en/", max2play),
@@ -1353,13 +1799,14 @@ SOURCES: list[Source] = [
     Source("octopi", "OctoPi (OctoPrint)", P, "https://octoprint.org/download/", octopi),
     Source("recalbox", "Recalbox", P, "https://www.recalbox.com/download/stable/rpi/", recalbox),
     Source("retropie", "RetroPie", P, "https://retropie.org.uk/", retropie),
-    Source("twisteros", "TwisterOS", P, "https://twisteros.com/downloads/", twisteros),
     Source("ubuntu-rpi", "Ubuntu for Raspberry Pi", P, "https://ubuntu.com/download/raspberry-pi", ubuntu_rpi),
     Source("volumio", "Volumio", P, "https://volumio.com/en/get-started/", volumio),
 
     Source("systemrescue", "SystemRescue", T, "https://www.system-rescue.org/Download/", systemrescue),
     Source("clonezilla", "Clonezilla", T, "https://clonezilla.org/downloads.php", clonezilla),
     Source("memtest86plus", "Memtest86+", T, "https://memtest.org/", memtest86plus),
+    Source("gparted", "GParted Live", T, "https://gparted.org/download.php", gparted),
+    Source("rescuezilla", "Rescuezilla", T, "https://rescuezilla.com/download", rescuezilla),
     Source("rufus", "Rufus", T, "https://rufus.ie/en/#download", rufus),
     Source("ventoy", "Ventoy", T, "https://www.ventoy.net/en/download.html", ventoy),
 ]
@@ -1377,6 +1824,7 @@ DESCRIPTIONS: dict[str, str] = {
     "manjaro": "User-friendly Arch-based distro with tested, staged updates.",
     "omarchy": "Opinionated Arch + Hyprland setup by DHH.",
     "omakub": "Opinionated developer setup script for Ubuntu by DHH.",
+    "blackarch": "Arch-based penetration testing distro with thousands of tools.",
     # Debian-based
     "debian": "The universal operating system; stable, community-run.",
     "commodore-os": "Commodore-themed retro desktop based on Linux Mint.",
@@ -1407,6 +1855,9 @@ DESCRIPTIONS: dict[str, str] = {
     "wubuntu": "Ubuntu-based distro styled to look like Windows.",
     "ubuntu-touch": "Community mobile Ubuntu for phones and tablets.",
     "vanilla-os": "Immutable, Debian-based GNOME desktop.",
+    "zorin": "Polished Ubuntu-based desktop for Windows and macOS switchers.",
+    "openmediavault": "Debian-based network-attached storage (NAS) system.",
+    "whonix": "Tor-isolated desktop delivered as a pair of virtual machines.",
     # Fedora-based
     "fedora": "Cutting-edge community distro sponsored by Red Hat.",
     "fedora-kinoite": "Immutable Fedora with KDE Plasma.",
@@ -1429,12 +1880,21 @@ DESCRIPTIONS: dict[str, str] = {
     "opensuse": "Tumbleweed (rolling) and Leap (stable) from SUSE's community.",
     "minix3": "Microkernel Unix-like OS for reliability research (not Linux).",
     "redox": "Unix-like microkernel OS written in Rust (not Linux).",
+    "slackware": "The oldest surviving Linux distribution; simple and Unix-like.",
+    "gentoo": "Source-based distro built and tuned with the Portage package manager.",
+    "puppy": "Tiny distro that runs entirely from RAM on old or modest PCs.",
+    "openindiana": "Community continuation of OpenSolaris on the illumos kernel (not Linux).",
+    "reactos": "Open-source OS aiming for Windows app and driver compatibility (not Linux).",
+    "freedos": "Free DOS-compatible OS for legacy software, games and BIOS updates.",
+    "chromeos-flex": "Google's ChromeOS for ordinary PCs and Macs.",
     # Raspberry Pi
     "rpi-os": "Official Debian-based OS for Raspberry Pi.",
     "pi-apps": "App store for Raspberry Pi OS.",
     "pikiss": "Scripts that simplify installing software on a Pi.",
     "dietpi": "Lightweight, optimized Debian for single-board computers.",
     "home-assistant": "Home automation appliance OS for Pi and PC.",
+    "libreelec": "Just-enough OS for the Kodi media centre.",
+    "batocera": "Plug-and-play retro gaming OS for Pi and PC.",
     "fydeos": "ChromiumOS-based OS with Android app support.",
     "lakka": "Turns a Pi into a retro console with RetroArch.",
     "max2play": "Pi image for audio streaming and media playback.",
@@ -1442,13 +1902,14 @@ DESCRIPTIONS: dict[str, str] = {
     "octopi": "Pi image that runs OctoPrint to control 3D printers.",
     "recalbox": "Retro-gaming OS with a console-style interface.",
     "retropie": "Retro-gaming setup built on EmulationStation and RetroArch.",
-    "twisteros": "Pi OS remix with Windows- and macOS-style themes.",
     "ubuntu-rpi": "Ubuntu Desktop and Server images for Raspberry Pi.",
     "volumio": "Audiophile music player OS.",
     # Tools
     "systemrescue": "Live rescue system for repairing disks and systems.",
     "clonezilla": "Disk imaging and cloning live system.",
     "memtest86plus": "Bootable memory (RAM) tester.",
+    "gparted": "Live system for resizing and managing disk partitions.",
+    "rescuezilla": "Point-and-click disk imaging and recovery (Clonezilla-compatible).",
     "rufus": "Windows utility for creating bootable USB drives.",
     "ventoy": "Boot many ISO files from one USB drive.",
 }

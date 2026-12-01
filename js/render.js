@@ -8,7 +8,7 @@ const STATUS_TEXT = {
   manual: "Download page only",
   error: "Last check failed",
 };
-const KIND_TEXT = { iso: "ISO", img: "IMG", archive: "ZIP", installer: "APP", page: "PAGE", exe: "EXE" };
+const KIND_TEXT = { iso: "ISO", img: "IMG", archive: "ZIP", installer: "APP", page: "PAGE", exe: "EXE", vm: "VM" };
 
 const copyIcon = () => {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");

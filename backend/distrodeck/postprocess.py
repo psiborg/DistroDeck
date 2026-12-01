@@ -18,7 +18,7 @@ _ARM64_NAME = re.compile(r"(?i)(aarch64|arm64)")
 _GENERIC_LABEL = re.compile(
     r"(?i)^\s*(download( now| iso| image| here)?|direct download|mirror( ?\d+)?|link( ?\d+)?|here|get( it)?|"
     r"click here|iso|image|\d+(\.\d+)?\s*(b|kb|mb|gb|gib|mib)|.*:\s*download)\s*$")
-_FILE_KINDS = ("iso", "img", "archive", "installer")
+_FILE_KINDS = ("iso", "img", "archive", "installer", "vm")
 
 
 def file_name(url: str) -> str:

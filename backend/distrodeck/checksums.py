@@ -26,7 +26,8 @@ _SUMS_FILE = re.compile(
     r"(?i)^(sha(256|512)sums?(\.txt)?|sha(256|512)|checksums?(\.txt)?|checksum\.sha(256|512)[-.].*"
     r"|.*-checksum|.*hashes.*\.txt|.*sha256sums?.*\.txt|.*checksums?.*\.sha(256|512))$")
 _SIG = re.compile(r"(?i)\.(asc|sig|gpg|sign)$")
-_PER_FILE_EXT = (".sha256", ".sha256sum", ".sha512", ".sha512sum", ".digests", ".checksum")  # any case
+_PER_FILE_EXT = (".sha256", ".sha256sum", ".sha256sums", ".sha512", ".sha512sum", ".sha512sums",
+                 ".digests", ".checksum")  # any case
 
 # Hosts without browsable folders (or where the hash comes from the handler).
 _SKIP_HOSTS = ("github.com", "githubusercontent.com", "sourceforge.net", "api.", "download.bazzite.gg",
@@ -90,7 +91,7 @@ def _rank(name: str) -> int:
     return 0 if "256" in n else 1 if "512" not in n else 2
 
 
-def attach_checksums(downloads, file_kinds=("iso", "img", "archive")) -> list[str]:
+def attach_checksums(downloads, file_kinds=("iso", "img", "archive", "vm")) -> list[str]:
     """Fill in `checksum` on downloads that lack one. Returns diagnostics."""
     from .model import kind_of  # local import: model imports nothing from here
 

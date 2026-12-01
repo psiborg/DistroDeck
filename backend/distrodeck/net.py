@@ -13,7 +13,50 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import quote, unquote, urljoin, urlparse
 
-USER_AGENT = "DistroDeck/1.0 (+https://github.com/psiborg; Linux ISO version checker)"
+USER_AGENT = "DistroDeck/1.0 (+https://github.com/psiborg/DistroDeck; Linux ISO version checker)"
+
+# --------------------------------------------------------------------------- TLS
+# Certificate verification is never disabled. Some servers send an incomplete
+# chain (no intermediate certificate). Browsers and the OS verifier fetch the
+# missing piece, Python's OpenSSL does not. Two optional, pip-installable helpers:
+#   • truststore – verify with the OS (Windows/macOS) certificate store and logic,
+#                  which fills in missing intermediates. Preferred.
+#   • certifi    – Mozilla's CA bundle, used as a one-time retry on failure.
+import ssl  # noqa: E402
+
+TLS_BACKEND = "python"
+try:  # pragma: no cover - depends on what's installed
+    import truststore  # type: ignore
+
+    truststore.inject_into_ssl()
+    TLS_BACKEND = "truststore (OS certificate store)"
+except ImportError:
+    pass
+
+try:  # pragma: no cover
+    import certifi  # type: ignore
+
+    _CERTIFI_CTX = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    _CERTIFI_CTX = None
+
+TLS_HINT = ("certificate chain could not be verified by Python. Install the optional 'truststore' "
+            "package (pip install truststore) so the OS certificate store is used")
+
+
+def _is_cert_error(e: BaseException) -> bool:
+    reason = getattr(e, "reason", e)
+    return isinstance(reason, ssl.SSLCertVerificationError) or "CERTIFICATE_VERIFY_FAILED" in str(e)
+
+
+def _urlopen(req, timeout):
+    """urlopen that retries a certificate failure once with certifi's CA bundle."""
+    try:
+        return urllib.request.urlopen(req, timeout=timeout)
+    except (urllib.error.URLError, ssl.SSLError) as e:
+        if _CERTIFI_CTX is not None and _is_cert_error(e) and not isinstance(e, urllib.error.HTTPError):
+            return urllib.request.urlopen(req, timeout=timeout, context=_CERTIFI_CTX)
+        raise
 TIMEOUT = 25
 RETRIES = 3
 
@@ -36,6 +79,7 @@ def clear_cache() -> None:
         _inflight.clear()
         _failed.clear()
         _exists.clear()
+        _redirects.clear()
 
 
 # --------------------------------------------------------------------------- recording
@@ -50,6 +94,7 @@ class Recorder:
     def __init__(self):
         self.responses: dict[str, dict] = {}
         self.exists: dict[str, list] = {}
+        self.redirects: dict[str, list] = {}
 
     def response(self, url: str, text: str | None = None, error: str | None = None):
         if url not in self.responses:
@@ -71,6 +116,7 @@ def _recorder() -> Recorder | None:
 
 # Replay mode: answer file_exists() from recorded data instead of the network.
 REPLAY_EXISTS: dict[str, tuple[bool, int | None]] | None = None
+REPLAY_REDIRECTS: dict[str, tuple[str, int | None]] | None = None
 
 
 def get(url: str) -> str:
@@ -122,7 +168,7 @@ def _download(url: str) -> str:
     for attempt in range(RETRIES):
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            with _urlopen(req, TIMEOUT) as resp:
                 data = resp.read()
                 if resp.headers.get("Content-Encoding") == "gzip":
                     data = gzip.decompress(data)
@@ -134,6 +180,9 @@ def _download(url: str) -> str:
                 raise FetchError(f"HTTP {e.code} {e.reason} for {url}") from None
             last = e
         except Exception as e:  # network errors, timeouts, TLS
+            if _is_cert_error(e):  # deterministic: retrying won't help
+                hint = "" if TLS_BACKEND != "python" else f"; {TLS_HINT}"
+                raise FetchError(f"TLS error for {url}: {getattr(e, 'reason', e)}{hint}") from None
             last = e
         time.sleep(1.5 * (attempt + 1))
     raise FetchError(f"{type(last).__name__}: {last} ({url})")
@@ -161,7 +210,7 @@ def file_exists(url: str) -> tuple[bool, int | None]:
     for method, extra in (("HEAD", {}), ("GET", {"Range": "bytes=0-0"})):
         req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT, **extra})
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            with _urlopen(req, TIMEOUT) as resp:
                 size = resp.headers.get("Content-Length")
                 rng = resp.headers.get("Content-Range")  # "bytes 0-0/123456"
                 if rng and "/" in rng and rng.rsplit("/", 1)[1].isdigit():
@@ -181,6 +230,50 @@ def file_exists(url: str) -> tuple[bool, int | None]:
         _exists[url] = result
     if rec:
         rec.exists[url] = list(result)
+    return result
+
+
+_redirects: dict[str, tuple[str, int | None]] = {}
+
+
+def resolve(url: str) -> tuple[str, int | None]:
+    """Follow redirects without downloading the body: (final URL without query, size).
+    Used for 'latest' aliases that redirect to a versioned file. Cached per run."""
+    rec = _recorder()
+    if REPLAY_REDIRECTS is not None:
+        if url not in REPLAY_REDIRECTS:
+            raise FetchError(f"not recorded: {url}")
+        result = tuple(REPLAY_REDIRECTS[url])
+    else:
+        with _cache_lock:
+            result = _redirects.get(url)
+        if result is None:
+            result, last = None, None
+            for method, extra in (("HEAD", {}), ("GET", {"Range": "bytes=0-0"})):
+                req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT, **extra})
+                try:
+                    with _urlopen(req, TIMEOUT) as resp:
+                        size = resp.headers.get("Content-Length")
+                        rng = resp.headers.get("Content-Range")
+                        if rng and "/" in rng and rng.rsplit("/", 1)[1].isdigit():
+                            size = rng.rsplit("/", 1)[1]
+                        final = resp.geturl().split("?", 1)[0].split("#", 1)[0]
+                        result = (final, int(size) if size and size.isdigit() and int(size) > 1 else None)
+                        break
+                except urllib.error.HTTPError as e:
+                    last = e
+                    if e.code in (405, 403, 501) and method == "HEAD":
+                        continue
+                    break
+                except Exception as e:  # noqa: BLE001
+                    last = e
+                    break
+            if result is None:
+                raise FetchError(f"Could not resolve {url}: {last}")
+            with _cache_lock:
+                _redirects[url] = result
+    if rec:
+        rec.redirects[url] = list(result)
     return result
 
 

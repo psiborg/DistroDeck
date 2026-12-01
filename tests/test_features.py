@@ -77,6 +77,27 @@ class ChecksumAttach(Base):
         self.assertEqual(sources.ventoy().downloads[0].checksum["value"], H2)
 
 
+class TLS(unittest.TestCase):
+    def test_cert_error_not_retried_and_explained(self):
+        import ssl
+        import urllib.error
+        import urllib.request
+        calls = []
+
+        def bad_cert(*a, **k):
+            calls.append(1)
+            raise urllib.error.URLError(ssl.SSLCertVerificationError(1, "unable to get local issuer certificate"))
+        orig_open, orig_backend, orig_ctx = urllib.request.urlopen, net.TLS_BACKEND, net._CERTIFI_CTX
+        urllib.request.urlopen, net.TLS_BACKEND, net._CERTIFI_CTX = bad_cert, "python", None
+        try:
+            with self.assertRaises(FetchError) as cm:
+                net._download("https://www.kicksecure.com/wiki/Download")
+        finally:
+            urllib.request.urlopen, net.TLS_BACKEND, net._CERTIFI_CTX = orig_open, orig_backend, orig_ctx
+        self.assertEqual(len(calls), 1)
+        self.assertIn("truststore", str(cm.exception))
+
+
 class Health(unittest.TestCase):
     def step(self, prev, status, t):
         e = {"id": "x", "status": status, "checked_at": t, "version": "1" if status != "error" else None,

@@ -1,0 +1,5 @@
+# Optional. The backend runs on the Python standard library alone.
+# These only help with sites whose TLS certificate chain Python can't verify on its own
+# (e.g. "unable to get local issuer certificate"). Verification is never disabled.
+truststore   # verify with the OS certificate store (Windows/macOS fill in missing intermediates)
+certifi      # Mozilla CA bundle, used as a one-time retry after a certificate failure

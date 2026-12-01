@@ -40,13 +40,15 @@ def pretty(token: str) -> str:
 
 # --------------------------------------------------------------------------- result
 
-FILE_KINDS = ("iso", "img", "archive", "exe", "installer")
+FILE_KINDS = ("iso", "img", "archive", "exe", "installer", "vm")
 
 
 def kind_of(url: str) -> str:
     path = unquote(urlparse(url).path).lower()
     if path.endswith("/download"):  # SourceForge
         path = path[: -len("/download")]
+    if re.search(r"\.(ova|qcow2|vmdk|vdi|vhdx?|utm)(\.\w+)*$", path) or ".libvirt." in path:
+        return "vm"  # virtual-machine image (Whonix)
     if re.search(r"\.iso(\.\w+)?$", path):
         return "iso"
     if re.search(r"\.img(\.\w+)?$", path):
