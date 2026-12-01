@@ -4,9 +4,9 @@ import { $, el } from "./util.js";
 
 export const APP = {
   name: "DistroDeck",
-  version: "1.1.0",
-  tagline: "Linux & BSD release tracker",
-  description: "Tracks the latest releases of Linux distributions, BSDs, Raspberry Pi images and boot tools, " +
+  version: "1.2.0",
+  tagline: "OS release tracker",
+  description: "Tracks the latest releases of Linux distributions, BSDs, other operating systems, Raspberry Pi images and boot tools, " +
     "with direct ISO/IMG links, every desktop edition, mirrors and checksums.",
   repo: "https://github.com/psiborg/DistroDeck",
   license: { name: "Apache License 2.0", url: "https://www.apache.org/licenses/LICENSE-2.0" },

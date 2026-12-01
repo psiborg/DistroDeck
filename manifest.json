@@ -1,7 +1,7 @@
 {
-  "name": "DistroDeck — Linux ISO dashboard",
+  "name": "DistroDeck — OS release tracker",
   "short_name": "DistroDeck",
-  "description": "Latest versions and ISO/IMG downloads for the Linux distros I follow.",
+  "description": "Latest releases, ISO/IMG downloads and checksums for Linux, BSD, Raspberry Pi and other operating systems.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

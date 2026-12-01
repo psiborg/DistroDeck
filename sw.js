@@ -1,6 +1,6 @@
 // DistroDeck service worker: network-first for everything (fresh code after an update),
 // falling back to the cache when offline.
-const VERSION = "distrodeck-v3";
+const VERSION = "distrodeck-v4";
 const SHELL = [
   "./", "index.html", "manifest.json", "css/app.css",
   "js/app.js", "js/about.js", "js/data.js", "js/render.js", "js/util.js",
