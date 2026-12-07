@@ -358,6 +358,35 @@ def linux_mint():
     return r
 
 
+_LORDOS_ASSETS = [  # (pattern, label, arch) in display order
+    (r"^lordos-live-[\d.]+-amd64\.iso$", "Live ISO", X86_64),
+    (r"^lordos-[\d.]+-amd64\.ova$", "VirtualBox / VMware (OVA)", X86_64),
+    (r"^lordos-live-[\d.]+-arm64\.iso$", "Live ISO (UEFI / VM)", ARM64),
+    (r"^lordos-[\d.]+-rpi5-arm64\.img\.xz$", "Raspberry Pi 5", ARM64),
+]
+
+
+def lordos():
+    """Images are on GitHub Releases, but the newest release can hold only the Imager
+    tool, and betas may be marked pre-release (hidden from /releases/latest). So scan
+    the release list for the newest release that carries a LordOS ISO."""
+    rels = get_json("https://api.github.com/repos/lordbasex/LordOS/releases?per_page=30")
+    rels = [x for x in rels if not x.get("draft")]
+    rel = next((x for x in rels if gh_assets(x, r"^lordos-live-[\d.]+-amd64\.iso$")), None)
+    if rel is None:
+        raise FetchError("No LordOS release with an amd64 ISO in the last 30 releases")
+    tag = (rel.get("tag_name") or "").lstrip("vV")
+    r = Result(tag.replace("-", " "), _date(rel.get("published_at")), source="github.com/lordbasex/LordOS",
+               note="Desktops (Flow, Classic, Workspaces, Luna…) are chosen inside the system.")
+    for pattern, label, arch in _LORDOS_ASSETS:
+        for a in gh_assets(rel, pattern):
+            r.add(Download(label, a["browser_download_url"], arch, a.get("size"), checksum=_gh_sum(a)))
+    newest = (rels[0].get("tag_name") or "").lstrip("vV") if rels else ""
+    if newest and newest != tag:
+        r.diagnostics.append(f"newest release {newest} has no images; using {tag}")
+    return r
+
+
 def mx_linux():
     files = [f for f in sf_files("mx-linux", "/Final")
              if re.search(r"^MX-[\d.]+.*_x64\.iso$", f["name"])]
@@ -1728,6 +1757,7 @@ SOURCES: list[Source] = [
     Source("kali", "Kali Linux", D, "https://www.kali.org/get-kali/#kali-installer-images", kali),
     Source("kicksecure", "Kicksecure", D, "https://www.kicksecure.com/", kicksecure),
     Source("linux-mint", "Linux Mint", D, "https://linuxmint.com/download.php", linux_mint),
+    Source("lordos", "LordOS", D, "https://lordos.org/#download", lordos),
     Source("mx-linux", "MX Linux", D, "https://mxlinux.org/download-links/", mx_linux),
     Source("parrot", "Parrot Security", D, "https://parrotsec.org/download/", parrot),
     Source("pop-os", "Pop!_OS", D, "https://pop.system76.com/", pop_os),
@@ -1832,6 +1862,7 @@ DESCRIPTIONS: dict[str, str] = {
     "kali": "Penetration testing and security auditing; Purple adds defensive tools.",
     "kicksecure": "Security-hardened Debian from the Whonix developers.",
     "linux-mint": "Ubuntu-based classic desktop; LMDE is the Debian edition.",
+    "lordos": "Debian-based OS with its own desktop, display server and Wayland compositor.",
     "mx-linux": "Midweight Debian-based distro with handy MX tools.",
     "parrot": "Debian-based OS for security, privacy and development.",
     "pop-os": "System76's Ubuntu-based OS with the COSMIC desktop.",

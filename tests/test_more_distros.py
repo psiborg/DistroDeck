@@ -170,6 +170,27 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class LordOS(Base):
+    def test_uses_newest_release_with_images(self):
+        def a(n, size=1):
+            return {"name": n, "size": size, "digest": f"sha256:{H}",
+                    "browser_download_url": f"https://github.com/lordbasex/LordOS/releases/download/x/{n}"}
+        seed({"https://api.github.com/repos/lordbasex/LordOS/releases?per_page=30": [
+            {"tag_name": "v0.8.9.6.3-beta", "prerelease": True, "published_at": "2026-12-05T00:00:00Z",
+             "assets": [a("lordos_imager_0.8.8.6_x64_setup.exe"), a("lordos_imager_0.8.8.6_amd64.deb")]},
+            {"tag_name": "v0.8.9-beta", "prerelease": True, "published_at": "2026-11-28T00:00:00Z",
+             "assets": [a("lordos-0.8.9-rpi5-arm64.img.xz"), a("lordos-live-0.8.9-arm64.iso"),
+                        a("lordos-live-0.8.9-amd64.iso", 1_200_000_000), a("lordos-0.8.9-amd64.ova"), a("SHA256SUMS")]},
+            {"tag_name": "v0.8.6-beta", "assets": [a("lordos-live-0.8.6-amd64.iso")]}]})
+        e = runner.check_one(next(s for s in sources.SOURCES if s.id == "lordos"))
+        self.assertEqual((e["status"], e["version"], e["released"]), ("ok", "0.8.9 beta", "2026-11-28"))
+        self.assertEqual([(d["label"], d["arch"], d["kind"]) for d in e["downloads"]], [
+            ("Live ISO", "x86_64", "iso"), ("VirtualBox / VMware (OVA)", "x86_64", "vm"),
+            ("Live ISO (UEFI / VM)", "arm64", "iso"), ("Raspberry Pi 5", "arm64", "img")])
+        self.assertEqual(e["downloads"][0]["checksum"]["value"], H)
+        self.assertIn("0.8.9.6.3-beta", e["diagnostics"][0])
+
+
 class OtherOSes(Base):
     def test_openindiana_hipster(self):
         b = sources.OPENINDIANA_HIPSTER

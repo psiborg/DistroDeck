@@ -136,7 +136,7 @@ generated from `SOURCES` in `backend/distrodeck/sources.py`. After adding a
 distro, refresh it with `python backend/fetch_distros.py --catalog`.
 
 <!-- catalog:start -->
-91 entries.
+92 entries.
 
 ### Arch-based (10 · x86-64)
 
@@ -153,7 +153,7 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [Omakub](https://omakub.org/) | Opinionated developer setup script for Ubuntu by DHH. | `omakub` |
 | [BlackArch](https://blackarch.org/downloads.html) | Arch-based penetration testing distro with thousands of tools. | `blackarch` |
 
-### Debian-based (32 · x86-64)
+### Debian-based (33 · x86-64)
 
 | Name | Description | id |
 |---|---|---|
@@ -163,6 +163,7 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [Kali Linux](https://www.kali.org/get-kali/#kali-installer-images) | Penetration testing and security auditing; Purple adds defensive tools. | `kali` |
 | [Kicksecure](https://www.kicksecure.com/) | Security-hardened Debian from the Whonix developers. | `kicksecure` |
 | [Linux Mint](https://linuxmint.com/download.php) | Ubuntu-based classic desktop; LMDE is the Debian edition. | `linux-mint` |
+| [LordOS](https://lordos.org/#download) | Debian-based OS with its own desktop, display server and Wayland compositor. | `lordos` |
 | [MX Linux](https://mxlinux.org/download-links/) | Midweight Debian-based distro with handy MX tools. | `mx-linux` |
 | [Parrot Security](https://parrotsec.org/download/) | Debian-based OS for security, privacy and development. | `parrot` |
 | [Pop!_OS](https://pop.system76.com/) | System76's Ubuntu-based OS with the COSMIC desktop. | `pop-os` |
