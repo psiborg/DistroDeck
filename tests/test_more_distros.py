@@ -191,6 +191,24 @@ class LordOS(Base):
         self.assertIn("0.8.9.6.3-beta", e["diagnostics"][0])
 
 
+class Herizon(Base):
+    VER = "1.2.4-internal.r15r4.20261213.12"
+    ISO = f"herizon-os-{VER}-amd64.iso"
+    SHA = "956b576a9191f1ce3ae26f8e97d306a02807d13ab27c09511c991e5d133e9799"
+
+    def test_sourceforge_build_with_sha256sums(self):
+        seed({"https://sourceforge.net/projects/herizon-linux/rss?path=/": rss("herizon-linux",
+                f"/{self.VER}/{self.ISO}", f"/{self.VER}/SHA256SUMS", f"/{self.VER}/source/herizon-{self.VER}-source-addendum.tar.xz",
+                "/1.2.3-internal.r14.20261120.3/herizon-os-1.2.3-internal.r14.20261120.3-amd64.iso"),
+              f"https://downloads.sourceforge.net/project/herizon-linux/{self.VER}/SHA256SUMS":
+                f"{self.SHA}  {self.ISO}\n"})
+        e = runner.check_one(next(s for s in sources.SOURCES if s.id == "herizon"))
+        self.assertEqual((e["status"], e["version"]), ("ok", self.VER))
+        self.assertEqual(e["note"], "Development build, not a stable release.")
+        d = e["downloads"][0]
+        self.assertEqual((d["label"], d["arch"], d["checksum"]["value"]), ("Installer ISO (XFCE)", "x86_64", self.SHA))
+
+
 class OtherOSes(Base):
     def test_openindiana_hipster(self):
         b = sources.OPENINDIANA_HIPSTER

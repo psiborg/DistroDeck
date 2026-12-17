@@ -136,7 +136,7 @@ generated from `SOURCES` in `backend/distrodeck/sources.py`. After adding a
 distro, refresh it with `python backend/fetch_distros.py --catalog`.
 
 <!-- catalog:start -->
-92 entries.
+93 entries.
 
 ### Arch-based (10 · x86-64)
 
@@ -153,13 +153,14 @@ distro, refresh it with `python backend/fetch_distros.py --catalog`.
 | [Omakub](https://omakub.org/) | Opinionated developer setup script for Ubuntu by DHH. | `omakub` |
 | [BlackArch](https://blackarch.org/downloads.html) | Arch-based penetration testing distro with thousands of tools. | `blackarch` |
 
-### Debian-based (33 · x86-64)
+### Debian-based (34 · x86-64)
 
 | Name | Description | id |
 |---|---|---|
 | [Debian](https://www.debian.org/CD/http-ftp/#stable) | The universal operating system; stable, community-run. | `debian` |
 | [Commodore OS](https://www.commodoreos.net/CommodoreOS.aspx) | Commodore-themed retro desktop based on Linux Mint. | `commodore-os` |
 | [elementary OS](https://elementary.io/) | Ubuntu-based, macOS-like Pantheon desktop. | `elementary` |
+| [Herizon Linux](https://jehorizon.com/herizon-linux/download/) | Debian 13 desktop with a built-in private, on-device AI assistant. | `herizon` |
 | [Kali Linux](https://www.kali.org/get-kali/#kali-installer-images) | Penetration testing and security auditing; Purple adds defensive tools. | `kali` |
 | [Kicksecure](https://www.kicksecure.com/) | Security-hardened Debian from the Whonix developers. | `kicksecure` |
 | [Linux Mint](https://linuxmint.com/download.php) | Ubuntu-based classic desktop; LMDE is the Debian edition. | `linux-mint` |

@@ -314,6 +314,44 @@ def elementary():
     return r
 
 
+def herizon():
+    """SourceForge folder per build (e.g. 1.2.4-internal.r15r4.20261213.12) holding the
+    amd64 ISO and a SHA256SUMS file. Builds tagged 'internal' are development builds."""
+    note_dev = "Development build, not a stable release."
+
+    def sourceforge():
+        rx = re.compile(r"^herizon-os-(.+)-amd64\.iso$")
+        files = [f for f in sf_files("herizon-linux", "/") if rx.search(f["name"])]
+        if not files:
+            raise FetchError("No Herizon amd64 ISOs in sourceforge.net/projects/herizon-linux")
+        f = files[0]  # feed is newest first
+        ver = rx.search(f["name"]).group(1)
+        stamp = re.search(r"\.(\d{8})(?:\.|$)", ver)
+        r = Result(ver, f["date"] or (f"{stamp.group(1)[:4]}-{stamp.group(1)[4:6]}-{stamp.group(1)[6:]}" if stamp else None),
+                   source="sourceforge.net/projects/herizon-linux",
+                   note=note_dev if "internal" in ver or "dev" in ver else _sf_note(files))
+        d = Download("Installer ISO (XFCE)", f["url"])
+        sums = f"https://downloads.sourceforge.net/project/herizon-linux/{ver}/SHA256SUMS"
+        try:
+            algo, value = parse_checksums(get(sums))[f["name"]]
+            d.checksum = checksum(algo, value, sums)
+        except (FetchError, KeyError):
+            r.diagnostics.append(f"checksums: no entry for {f['name']} in {sums}")
+        r.add(d)
+        return r
+
+    def page():
+        r = page_scan("https://jehorizon.com/herizon-linux/download/", ext=r"\.iso$",
+                      version_re=r"herizon-os-(.+?)-amd64\.iso")
+        r.downloads = [x for x in r.downloads if "sourceforge.net" in x.url and "/go/" not in x.url] or r.downloads
+        for x in r.downloads:
+            x.label = "Installer ISO (XFCE)"
+        r.note = note_dev
+        return r
+
+    return first_of(sourceforge, page)
+
+
 KALI_CURRENT = "https://cdimage.kali.org/current/"
 # kali-linux-2026.3-installer-amd64.iso, kali-linux-2026.3-installer-purple-amd64.iso,
 # kali-linux-2026.3-live-purple-amd64.iso ("purple" tolerated before or after the media type)
@@ -1754,6 +1792,7 @@ SOURCES: list[Source] = [
     Source("debian", "Debian", D, "https://www.debian.org/CD/http-ftp/#stable", debian),
     Source("commodore-os", "Commodore OS", D, "https://www.commodoreos.net/CommodoreOS.aspx", commodore_os),
     Source("elementary", "elementary OS", D, "https://elementary.io/", elementary),
+    Source("herizon", "Herizon Linux", D, "https://jehorizon.com/herizon-linux/download/", herizon),
     Source("kali", "Kali Linux", D, "https://www.kali.org/get-kali/#kali-installer-images", kali),
     Source("kicksecure", "Kicksecure", D, "https://www.kicksecure.com/", kicksecure),
     Source("linux-mint", "Linux Mint", D, "https://linuxmint.com/download.php", linux_mint),
@@ -1859,6 +1898,7 @@ DESCRIPTIONS: dict[str, str] = {
     "debian": "The universal operating system; stable, community-run.",
     "commodore-os": "Commodore-themed retro desktop based on Linux Mint.",
     "elementary": "Ubuntu-based, macOS-like Pantheon desktop.",
+    "herizon": "Debian 13 desktop with a built-in private, on-device AI assistant.",
     "kali": "Penetration testing and security auditing; Purple adds defensive tools.",
     "kicksecure": "Security-hardened Debian from the Whonix developers.",
     "linux-mint": "Ubuntu-based classic desktop; LMDE is the Debian edition.",
