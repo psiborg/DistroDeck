@@ -185,15 +185,46 @@ class Handlers(Base):
         self.assertEqual(r.version, "2026.4")
         self.assertEqual([d.label for d in r.downloads], ["Installer", "Purple · Installer (2026.3)"])
 
+    MINT_PAGE = "<h1>Linux Mint 22.3 'Zena'</h1><p>LMDE 7</p>"
+
+    def _mint_seed(self, page, folders):
+        b = sources.MINT_MIRROR
+        m = {b + "stable/": dirlist(*(f"{v}/" for v in ("21.3", "22.2") + tuple(folders))),
+             b + "debian/": dirlist("lmde-6-cinnamon-64bit.iso", "lmde-7-cinnamon-64bit.iso")}
+        for v in folders:
+            m[f"{b}stable/{v}/"] = dirlist(*(f"linuxmint-{v}-{d}-64bit.iso" for d in ("cinnamon", "mate", "xfce")),
+                                           "sha256sum.txt")
+        if page is not None:
+            m[sources.MINT_DOWNLOAD_PAGE] = page
+        seed(m)
+
     def test_mint_with_lmde(self):
-        b = "https://mirrors.kernel.org/linuxmint/"
-        seed({b + "stable/": dirlist("21.3/", "22.1/", "22.2/"),
-              b + "stable/22.2/": dirlist(*(f"linuxmint-22.2-{d}-64bit.iso" for d in ("cinnamon", "mate", "xfce")),
-                                          "sha256sum.txt"),
-              b + "debian/": dirlist("lmde-6-cinnamon-64bit.iso", "lmde-7-cinnamon-64bit.iso")})
+        self._mint_seed(self.MINT_PAGE, ["22.3"])
         r = sources.linux_mint()
-        self.assertEqual(r.version, "22.2")
-        self.assertEqual([d.label for d in r.downloads], ["Cinnamon", "MATE", "Xfce", "LMDE 7 · Cinnamon"])
+        self.assertEqual((r.version, r.note), ("22.3", None))
+        self.assertEqual([d.label for d in r.downloads],
+                         ["22.3 · Cinnamon", "22.3 · MATE", "22.3 · Xfce", "LMDE 7 · Cinnamon"])
+
+    def test_mint_official_plus_unannounced_mirror_release(self):
+        self._mint_seed(self.MINT_PAGE.replace("'Zena'", "&quot;Zena&quot;"), ["22.3", "27"])
+        r = sources.linux_mint()
+        self.assertEqual(r.version, "22.3")
+        self.assertEqual([d.label for d in r.downloads][:6], [
+            "22.3 · Cinnamon", "22.3 · MATE", "22.3 · Xfce",
+            "27 (not yet announced) · Cinnamon", "27 (not yet announced) · MATE", "27 (not yet announced) · Xfce"])
+        self.assertIn("Linux Mint 27 ISOs are already on the mirrors", r.note)
+
+    def test_mint_after_announcement(self):
+        self._mint_seed("<h1>Linux Mint 27 \u201cAdrien\u201d</h1>", ["22.3", "27"])
+        r = sources.linux_mint()
+        self.assertEqual((r.version, r.note), ("27", None))
+        self.assertTrue(all(d.label.startswith(("27 ·", "LMDE")) for d in r.downloads))
+
+    def test_mint_site_down_falls_back_to_mirror(self):
+        self._mint_seed(None, ["22.3", "27"])
+        r = sources.linux_mint()
+        self.assertEqual(r.version, "27")
+        self.assertIn("Couldn't confirm", r.note)
 
     def test_tails(self):
         seed({"https://tails.net/install/v2/Tails/amd64/stable/latest.json": {"installations": [{

@@ -381,18 +381,57 @@ def kali():
     return r
 
 
+MINT_MIRROR = "https://mirrors.kernel.org/linuxmint/"
+MINT_DOWNLOAD_PAGE = "https://linuxmint.com/download.php"
+_MINT_ISO = r"^linuxmint-[\d.]+-(\w+)-64bit\.iso$"
+
+
+def _mint_official() -> str | None:
+    """The release linuxmint.com currently offers, from its heading: Linux Mint 22.3 'Zena'."""
+    html = get(MINT_DOWNLOAD_PAGE)
+    m = re.search(r"Linux Mint (\d+(?:\.\d+)?)\s*(?:['\"\u2018\u2019\u201c\u201d]|&quot;|&#0?39;|&#8216;|&#8220;|&lsquo;|&ldquo;)", html)
+    return m.group(1) if m else None
+
+
 def linux_mint():
-    base = "https://mirrors.kernel.org/linuxmint/"
-    v, url = latest_dir(base + "stable/", r"\d+(?:\.\d+)?")
-    r = Result(v, source="mirrors.kernel.org/linuxmint")
-    for n, u, m in dir_files(url, r"^linuxmint-[\d.]+-(\w+)-64bit\.iso$"):
-        r.add(Download(pretty(m.group(1)), u))
+    """Official release (as announced on linuxmint.com) plus, when the mirror already
+    has a newer release folder, that release's ISOs marked 'not yet announced'.
+    Mint stages final ISOs on mirrors a few days before announcing them."""
+    stable = MINT_MIRROR + "stable/"
+    folders = {n: (u if u.endswith("/") else u + "/") for n, u, d in listing(stable) if d and re.fullmatch(r"\d+(?:\.\d+)?", n)}
+    if not folders:
+        raise FetchError(f"No release folders in {stable}")
+    newest = highest(folders)
+    r = Result(source="linuxmint.com + mirrors.kernel.org/linuxmint")
     try:
-        lmde, lv = _best_version_files(dir_files(base + "debian/", r"^lmde-(\d+)-(\w+)-64bit\.iso$"))
-        for n, u, m in lv:
+        official = _mint_official()
+    except FetchError as e:
+        official = None
+        r.diagnostics.append(f"Could not read {MINT_DOWNLOAD_PAGE}: {e}")
+    if official not in folders:
+        if official:
+            r.diagnostics.append(f"linuxmint.com shows {official}, but the mirror has no {official}/ folder")
+        official = newest
+        r.note = "Couldn't confirm the announced release on linuxmint.com; showing the newest on the mirror."
+
+    r.version = official
+    for _n, u, m in dir_files(folders[official], _MINT_ISO):
+        r.add(Download(f"{official} · {pretty(m.group(1))}", u))
+
+    if vkey(newest) > vkey(official):
+        upcoming = [(u, m) for _n, u, m in dir_files(folders[newest], _MINT_ISO)]
+        for u, m in upcoming:
+            r.add(Download(f"{newest} (not yet announced) · {pretty(m.group(1))}", u))
+        if upcoming:
+            r.note = (f"Linux Mint {newest} ISOs are already on the mirrors but not yet announced on "
+                      f"linuxmint.com. They may still be replaced before release.")
+
+    try:
+        lmde, lv = _best_version_files(dir_files(MINT_MIRROR + "debian/", r"^lmde-(\d+)-(\w+)-64bit\.iso$"))
+        for _n, u, m in lv:
             r.add(Download(f"LMDE {lmde} · {pretty(m.group(2))}", u))
-    except FetchError:
-        pass
+    except FetchError as e:
+        r.diagnostics.append(str(e))
     return r
 
 
