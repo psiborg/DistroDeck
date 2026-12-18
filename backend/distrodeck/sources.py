@@ -381,7 +381,13 @@ def kali():
     return r
 
 
-MINT_MIRROR = "https://mirrors.kernel.org/linuxmint/"
+# Official Mint ISO mirrors with browsable folders, tried in order (same stable/<ver>/ layout).
+# mirrors.kernel.org only redirects to mirrors.edge.kernel.org, so use the target directly.
+MINT_MIRRORS = ("https://mirrors.edge.kernel.org/linuxmint/",
+                "https://mirror.csclub.uwaterloo.ca/linuxmint/",
+                "https://muug.ca/mirror/linuxmint/iso/",
+                "https://mirror.rackspace.com/linuxmint/iso/")
+MINT_MIRROR = MINT_MIRRORS[0]
 MINT_DOWNLOAD_PAGE = "https://linuxmint.com/download.php"
 _MINT_ISO = r"^linuxmint-[\d.]+-(\w+)-64bit\.iso$"
 
@@ -397,12 +403,23 @@ def linux_mint():
     """Official release (as announced on linuxmint.com) plus, when the mirror already
     has a newer release folder, that release's ISOs marked 'not yet announced'.
     Mint stages final ISOs on mirrors a few days before announcing them."""
-    stable = MINT_MIRROR + "stable/"
-    folders = {n: (u if u.endswith("/") else u + "/") for n, u, d in listing(stable) if d and re.fullmatch(r"\d+(?:\.\d+)?", n)}
-    if not folders:
-        raise FetchError(f"No release folders in {stable}")
+    folders, mirror, errors = {}, None, []
+    for base in MINT_MIRRORS:  # first mirror that answers is used for everything below
+        try:
+            folders = {n: (u if u.endswith("/") else u + "/") for n, u, d in listing(base + "stable/")
+                       if d and re.fullmatch(r"\d+(?:\.\d+)?", n)}
+        except FetchError as e:
+            errors.append(str(e))
+            continue
+        if folders:
+            mirror = base
+            break
+        errors.append(f"No release folders in {base}stable/")
+    if not mirror:
+        raise FetchError(" | ".join(errors))
     newest = highest(folders)
-    r = Result(source="linuxmint.com + mirrors.kernel.org/linuxmint")
+    host = mirror.split("//")[1].split("/")[0]
+    r = Result(source=f"linuxmint.com + {host}", diagnostics=[f"mirror failed: {e}" for e in errors])
     try:
         official = _mint_official()
     except FetchError as e:
@@ -427,7 +444,7 @@ def linux_mint():
                       f"linuxmint.com. They may still be replaced before release.")
 
     try:
-        lmde, lv = _best_version_files(dir_files(MINT_MIRROR + "debian/", r"^lmde-(\d+)-(\w+)-64bit\.iso$"))
+        lmde, lv = _best_version_files(dir_files(mirror + "debian/", r"^lmde-(\d+)-(\w+)-64bit\.iso$"))
         for _n, u, m in lv:
             r.add(Download(f"LMDE {lmde} · {pretty(m.group(2))}", u))
     except FetchError as e:
@@ -959,11 +976,11 @@ def centos_stream():
 
 
 def qubes():
-    files = dir_files("https://mirrors.kernel.org/qubes/iso/", r"^Qubes-R([\d.]+)-x86_64\.iso$")
+    files = dir_files("https://mirrors.edge.kernel.org/qubes/iso/", r"^Qubes-R([\d.]+)-x86_64\.iso$")
     v, files = _best_version_files(files)
     if not files:
         raise FetchError("No Qubes ISOs on mirror")
-    return Result(v, source="mirrors.kernel.org/qubes/iso",
+    return Result(v, source="mirrors.edge.kernel.org/qubes/iso",
                   downloads=[Download("Installer ISO", u) for _n, u, _m in files])
 
 
@@ -1180,7 +1197,7 @@ def nixos():
     return r
 
 
-SLACKWARE_ISO = ("https://mirrors.kernel.org/slackware/slackware-iso/", "https://slackware.uk/slackware/slackware-iso/")
+SLACKWARE_ISO = ("https://mirrors.edge.kernel.org/slackware/slackware-iso/", "https://slackware.uk/slackware/slackware-iso/")
 
 
 def slackware():

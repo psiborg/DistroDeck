@@ -187,8 +187,8 @@ class Handlers(Base):
 
     MINT_PAGE = "<h1>Linux Mint 22.3 'Zena'</h1><p>LMDE 7</p>"
 
-    def _mint_seed(self, page, folders):
-        b = sources.MINT_MIRROR
+    def _mint_seed(self, page, folders, mirror=None):
+        b = mirror or sources.MINT_MIRROR
         m = {b + "stable/": dirlist(*(f"{v}/" for v in ("21.3", "22.2") + tuple(folders))),
              b + "debian/": dirlist("lmde-6-cinnamon-64bit.iso", "lmde-7-cinnamon-64bit.iso")}
         for v in folders:
@@ -219,6 +219,15 @@ class Handlers(Base):
         r = sources.linux_mint()
         self.assertEqual((r.version, r.note), ("27", None))
         self.assertTrue(all(d.label.startswith(("27 ·", "LMDE")) for d in r.downloads))
+
+    def test_mint_uses_next_mirror_when_kernel_org_fails(self):
+        self._mint_seed(self.MINT_PAGE, ["22.3", "27"], mirror=sources.MINT_MIRRORS[1])  # edge.kernel.org "offline"
+        r = sources.linux_mint()
+        self.assertEqual(r.version, "22.3")
+        self.assertTrue(r.downloads[0].url.startswith("https://mirror.csclub.uwaterloo.ca/linuxmint/stable/22.3/"))
+        self.assertEqual(r.source, "linuxmint.com + mirror.csclub.uwaterloo.ca")
+        self.assertIn("mirror failed", r.diagnostics[0])
+        self.assertEqual(r.downloads[-1].label, "LMDE 7 · Cinnamon")
 
     def test_mint_site_down_falls_back_to_mirror(self):
         self._mint_seed(None, ["22.3", "27"])
